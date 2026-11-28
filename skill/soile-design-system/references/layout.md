@@ -1,7 +1,7 @@
 # Spacing, radius, sizes, layout (collection `Dimensions`)
 
 ## Spacing (4-pt grid)
-`space/2 4 8 12 16 20 24 32 40 48 64 80`
+`space/2 4 8 12 16 20 24 32 40 48 64 80` + `space/safe-bottom 34` (bottom padding of sticky bottom actions — always bind it, don't type 34)
 - 4 / 8: inside small components (icon–label gap 8, text stack 2–4)
 - 12: list items in a stack, answer options, stat grid gap
 - 16: default gap between blocks on mobile; card padding

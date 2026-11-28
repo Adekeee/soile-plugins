@@ -27,6 +27,9 @@ Use `figma.getNodeByIdAsync(id)` with these IDs. If an ID is stale, find by exac
 
 Icons (Icons page, 24px, 2px round stroke, recolour via icon/* tokens): Check 109:157, Close 109:162, Speaker 109:167, Lock 109:173, Google 109:179, Apple 109:186, Home 137:158, Lessons 137:161, Plans 137:164, Profile 137:168, Chevron left 137:171, Chevron right 137:174, Settings 137:180, Flame 137:183, Target 137:188, Play 137:191.
 
+### Mobile-Soile file (`5x8jwAUBX2DS5DtNuxfN70`, page "Soile components")
+Button 4:148 (Primary/Outline/Ghost × L/M × Default/Hover/Pressed/Focus/Disabled) · Input 4:189 (Default=placeholder, Filled, Focus, Error, Disabled; trailing icon sits in a 44×44 `icon tap area`) · Logo 4:21 · Status bar 4:24. Screen: Skill Test → `Mobile / Sign up` 4:190 (+ Light copy 4:245).
+
 ## Creating a new component — checklist
 1. Search this table first. Prefer a new variant/property on an existing component over a new component (e.g. new button colour → new `Variant` value, not a new set).
 2. Put it on the matching page (Navigation / Cards & Lists / Lesson & Feedback / its own page for a new family).

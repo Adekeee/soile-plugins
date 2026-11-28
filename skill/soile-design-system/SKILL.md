@@ -50,6 +50,13 @@ Visual style: **dark navy, calm and minimal, one warm yellow action per screen**
 - Don't detach instances; if an instance can't do what's needed, extend the component.
 - Don't edit `draft (original desktop — do not edit)`; don't delete pages or components without the user's OK.
 
+## Working in a different Figma file
+The Soile library is **not published** yet, so other files (e.g. `Mobile-Soile` `5x8jwAUBX2DS5DtNuxfN70`) can't use its components. Order of preference:
+1. `get_libraries` + `search_design_system` — if the Soile library has been published, import from it.
+2. Otherwise check the target file for local Soile foundations (`Theme`, `Primitives`, `Dimensions` collections, Nunito text styles, page `Soile components`) and reuse them.
+3. Only if absent: recreate the foundations exactly as in `references/colors.md`, `typography.md`, `layout.md` (same names, values, scopes, code syntax) and build the needed components on a page `Soile components`, matching the API in `components.md`. Never restyle or rename them.
+Mobile-Soile already has: Primitives (31), Theme Dark/Light (39), Dimensions (27 incl. `space/safe-bottom`), 12 text styles, components Button 4:148, Input 4:189, Logo 4:21, Status bar 4:24, icons Eye 4:7, Alert 4:11, Check 4:14, Close 4:17, Chevron left 4:20.
+
 ## Plugin API gotchas seen in this file
 - `figma.createAutoLayout()` adds a white fill — clear it on wrappers.
 - `resize()` after setting `primaryAxisSizingMode='AUTO'` resets it to FIXED; set AUTO after resizing.

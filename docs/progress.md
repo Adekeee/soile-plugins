@@ -29,6 +29,12 @@ Last update: 2026-11-28 (session 1)
 - [x] SKILL.md + 5 references, CLAUDE.md, design-system.md
 - [x] Plugin manifest `.claude-plugin/plugin.json` + `marketplace.json`, README, local git repo
 
+## Session 2 (2026-11-28) — Skill test in Mobile-Soile (`5x8jwAUBX2DS5DtNuxfN70`)
+- [x] Library not published → recreated foundations (Primitives 31, Theme Dark/Light 39, Dimensions 27, 12 Nunito styles) and components Button 4:148, Input 4:189, Logo 4:21, Status bar 4:24, 5 icons on page `Soile components` (4:2)
+- [x] Page `Skill Test` (4:3): `Mobile / Sign up` 4:190 + Light copy 4:245
+- [x] Audit: 1 Primary, Nunito only, all fills/strokes/paddings bound after fixes; added `space/safe-bottom` token; Input icon tap area 44
+- Open: publish the Soile library so files share one source; Input paddingRight 4 also applies when the icon is hidden
+
 ## Next (in order)
 1. [ ] Generic **Bottom sheet / Dialog** component (Quit lesson, Card declined) on Lesson & Feedback page
 2. [ ] Mobile: Lesson — wrong (Feedback sheet Wrong + Answer Wrong), Type the answer (Input), Quit lesson sheet
