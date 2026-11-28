@@ -1,0 +1,7 @@
+{
+  "name": "soile",
+  "description": "Дизайн-система Soile: правила сборки макетов в Figma, каталог компонентов, токены",
+  "version": "1.0.0",
+  "author": { "name": "Adekeee" },
+  "keywords": ["figma", "design-system", "soile", "mobile"]
+}

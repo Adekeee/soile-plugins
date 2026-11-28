@@ -1,11 +1,12 @@
 {
-  "name": "soile-design-marketplace",
-  "owner": { "name": "Soile team" },
+  "name": "soile-plugins",
+  "description": "Мои плагины для дизайна в Figma",
+  "owner": { "name": "Adekeee" },
   "plugins": [
     {
-      "name": "soile-design",
-      "source": "./",
-      "description": "Soile design system skill for Claude (Figma, mobile-first)."
+      "name": "soile",
+      "source": "./plugins/soile",
+      "description": "Дизайн-система Soile: правила сборки макетов в Figma, каталог компонентов, токены"
     }
   ]
 }

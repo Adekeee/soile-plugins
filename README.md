@@ -1,23 +1,40 @@
-# Soile design skill
+# Soile plugins
 
-Claude Skill + docs for the Soile (Kazakh learning app) design system in Figma.
+Скилл для Claude Code: сборка макетов в Figma на дизайн-системе Soile (мобильное приложение для изучения казахского языка).
 
-## Install on another computer
+## Установка
 
-**As a plugin (recommended)** — after this repo is on GitHub:
+    /plugin marketplace add Adekeee/soile-plugins
+    /plugin install soile@soile-plugins
+
+После установки перезапустите Claude Code. Скилл срабатывает сам,
+когда речь идёт о сборке экрана Soile, выборе компонента или токена.
+Нужен подключённый Figma MCP (официальный плагин Figma для Claude) с доступом к файлу `V0MurGqrHpKaJed3I56nNW`.
+
+## Обновление
+
+    /plugin marketplace update soile-plugins
+    /plugin update soile@soile-plugins
+
+## Локальная проверка до публикации (Windows, PowerShell)
+
+    New-Item -ItemType SymbolicLink -Path "$env:USERPROFILE\.claude\skills\soile-design-system" -Target "<путь к репо>\plugins\soile\skills\soile-design-system"
+
+Перед установкой плагина удалите эту ссылку, иначе скилл загрузится дважды.
+
+## Структура
+
 ```
-/plugin marketplace add Adekeee/soile-design-skill
-/plugin install soile-design@soile-design-marketplace
+.claude-plugin/marketplace.json          каталог плагинов (name: soile-plugins)
+plugins/soile/.claude-plugin/plugin.json плагин soile, версия
+plugins/soile/skills/soile-design-system/
+  SKILL.md                               правила, каталог, размеры, порядок работы
+  references/keys.md                     ключи компонентов
+  references/tokens.md                   переменные и текстовые стили
+  references/icons.md                    иконки
+  references/layout.md                   сетка, анатомия экрана
+  references/mobile-guidelines.md        мобильная навигация и адаптация
+  references/changelog.md                история версий
+docs/                                    аудит, решения, прогресс, инструкция преподавателя
+CLAUDE.md                                инструкции для сессий Claude в этом репозитории
 ```
-
-**Manually** — copy the skill folder:
-```powershell
-Copy-Item -Recurse skill\soile-design-system "$env:USERPROFILE\.claude\skills\soile-design-system"
-```
-
-Requires the Figma MCP connector with edit access to file `V0MurGqrHpKaJed3I56nNW`.
-
-## Contents
-- `CLAUDE.md` — session start instructions
-- `docs/` — audit, design-system decisions, progress log, original brief
-- `skill/soile-design-system/` — SKILL.md + references (colors, typography, layout, components, mobile guidelines)

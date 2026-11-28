@@ -15,8 +15,8 @@
 ## Control sizes
 | Token | Value | Use |
 |---|---|---|
-| size/control-l | 56 | Button L — main CTA on mobile |
-| size/control-m | 48 | Button M, inputs |
+| size/control-l | 56 | Button L — main CTA on mobile; Input field |
+| size/control-m | 48 | Button M (inline) |
 | size/control-s | 40 | Small button (desktop/inline only) |
 | size/tap-min | 44 | Minimum touch target (icon buttons) |
 | size/option | 64 | Answer option min height |

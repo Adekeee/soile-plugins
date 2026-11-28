@@ -11,7 +11,7 @@ Last update: 2026-11-28 (session 1)
 - [x] Dimensions +: size/control-s 40, size/tap-min 44, size/top-bar 56, size/tab-bar 64, radius/xs 4, radius/xl 16, space/2; space/* scopes = GAP + WIDTH_HEIGHT
 - [x] Legacy: `Soile colors` → `Legacy / Soile colors (do not use)`; 17 paint styles → `Legacy/Color/*`; Manrope/Inter text styles → `Legacy/*`
 - [x] Text styles (Nunito): Heading/Display 40, Display XL 54 (desktop), H1 32, H2 24, H3 20, Body L/M/S, Label L/M/S, Caption 13
-- [x] Icons +10 (IDs in references/components.md)
+- [x] Icons +10 (IDs/keys in references/icons.md)
 
 ### Components
 - [x] Button 110:204 → 29 variants + Show icon/Icon props; filled labels bound to action/on-primary
@@ -35,14 +35,28 @@ Last update: 2026-11-28 (session 1)
 - [x] Audit: 1 Primary, Nunito only, all fills/strokes/paddings bound after fixes; added `space/safe-bottom` token; Input icon tap area 44
 - Open: publish the Soile library so files share one source; Input paddingRight 4 also applies when the icon is hidden
 
+## Session 3 (2026-11-28) — skill v1.0.0 in teacher's format (`docs/teacher-guide.md`)
+- [x] Repo restructured: `.claude-plugin/marketplace.json` (soile-plugins) → `plugins/soile` (plugin.json 1.0.0) → `skills/soile-design-system` (SKILL.md + keys/tokens/icons/changelog/layout/mobile-guidelines)
+- [x] Keys exported (components, variables, text styles, icons) into references
+- [x] Figma: variable descriptions; Primitives hidden from publishing; Platform collection (Mobile/Desktop, id VariableCollectionId:148:157) bound to Display/H1/H2; Desktop/Home set to Platform=Desktop; Display XL deprecated
+- [x] Figma: 10 stroke icons → single filled vectors (icon/* fill); nested icon colours restored on Navigation, Cards & Lists, Mobile screens, Desktop screens
+- [x] Contrast: red/600 → #B82C42; new `action/on-status` (Success/Danger labels, feedback badges)
+- [x] Archive section added; old `Design System` page renamed `sandbox (old Design System draft)`
+- [x] Mobile-Soile: same token fixes, Platform, icons converted, Input field 56
+
 ## Next (in order)
+0. [ ] **User:** publish the library (Assets → Publish in Soile_Adilet_Maxim) — needs a paid/Education plan; then replace local copies in Mobile-Soile with library instances
+0. [ ] **User:** rename GitHub repo `soile-design-skill` → `soile-plugins` (Settings → Repository name), then `git remote set-url origin https://github.com/Adekeee/soile-plugins.git`
+0. [ ] Add Eye + Alert icons to the main library; add Input states Filled/Disabled + icon slot there (exist only in Mobile-Soile)
+0. [ ] Component doc frames (when to use / anatomy / do-don't) on Navigation, Cards & Lists, Lesson & Feedback pages (only Button has one)
+0. [ ] Decide on 0-use variants: Top bar Type=Back, Feedback sheet Type=Wrong (needed for planned screens — keep), Plan card, Top nav (1 use)
 1. [ ] Generic **Bottom sheet / Dialog** component (Quit lesson, Card declined) on Lesson & Feedback page
 2. [ ] Mobile: Lesson — wrong (Feedback sheet Wrong + Answer Wrong), Type the answer (Input), Quit lesson sheet
 3. [ ] Mobile: Sign up, Forgot password, Onboarding 2/3 and 3/3
 4. [ ] Mobile: Checkout, Processing, Card declined, Payment success; Profile settings, Lessons tab
 5. [ ] Redraw Foundations pages (Colors with Dark/Light columns, Typography with new ramp, Spacing with new sizes)
 6. [ ] Migrate Desktop screens text from Legacy Manrope styles to the Nunito ramp
-7. [ ] Push repo to GitHub (needs user's OK + repo name)
+7. [x] Push repo to GitHub
 
 ## Issues / notes
 - Home content (800px) is taller than the viewport (716) — intentional scroll; last unit row is under the Tab bar.

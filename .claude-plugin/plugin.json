@@ -1,7 +1,0 @@
-{
-  "name": "soile-design",
-  "version": "1.0.0",
-  "description": "Soile design system skill: tokens, Nunito type ramp, mobile-first components and rules for building Soile screens in Figma via the Figma MCP.",
-  "author": { "name": "Soile team" },
-  "skills": ["./skill/soile-design-system"]
-}
