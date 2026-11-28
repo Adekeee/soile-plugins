@@ -6,7 +6,7 @@ Claude Skill + docs for the Soile (Kazakh learning app) design system in Figma.
 
 **As a plugin (recommended)** — after this repo is on GitHub:
 ```
-/plugin marketplace add <github-user>/soile-design-skill
+/plugin marketplace add Adekeee/soile-design-skill
 /plugin install soile-design@soile-design-marketplace
 ```
 
