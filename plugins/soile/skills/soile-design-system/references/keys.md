@@ -64,7 +64,7 @@ Used on: Primary 21 screens · Outline 7 · Ghost 2 · Success 2 · Danger 1 · 
 ## Lesson & Feedback (page Lesson & Feedback)
 | Component | node id | set key | default variant key | Properties | Used on |
 |---|---|---|---|---|---|
-| Progress bar | 138:160 | `2debbb2d4195fe145e483bf65b449b2343b7b89a` | `5448a8aa81f513ba3013b582178852b5949adc76` | Tone Accent/Success (resize inner `fill` layer) | 6 |
+| Progress bar | 138:160 | `2debbb2d4195fe145e483bf65b449b2343b7b89a` | `5448a8aa81f513ba3013b582178852b5949adc76` | Tone Accent/Success. Resizing inner `fill` works only on a top-level instance; inside Lesson header it is ignored (no Value property yet) | 6 |
 | Feedback sheet | 138:183 | `b09489175e3a06702cb7b0963f8e3a2ae288a066` | `889d130e6ce7002248273fe4013a5a97249cb86a` | Type Correct/Wrong · Title · Message | 2 (Correct 1, Wrong 1 — Mobile-Soile) |
 
 ## Cards & Lists (page Cards & Lists)

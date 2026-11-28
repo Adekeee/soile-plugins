@@ -3,6 +3,13 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.0.2 — 2026-11-28
+Skill test #3 with the **installed plugin** (from GitHub, `soile@soile-plugins` 1.0.1) in a fresh file **Prototype** `khfndUr7HJzqeHuNojoBl3`: page «Lessons — Unit 2 Greetings», 10 lesson screens (choose translation, reverse, listen, type, fill gap, true/false, dialogue, match pairs, build sentence, wrong result), Light theme, 100% library instances/styles/variables — audit 0 issues.
+Errors found → rules (teacher guide §7):
+- New section «Для уроков нет»: Word tile, Match pair, Dialogue bubble + agreed substitutes (Chip, card group).
+- New section «Известные ограничения»: Progress bar value can't change inside Lesson header (resize override ignored, no Value property); Input helper text is always `text/error`.
+- keys.md: Progress bar note corrected.
+
 ## 1.0.1 — 2026-11-28
 - Library **published** (libraryKey `lk-443e1da7…`); verified from Mobile-Soile: components, variables (Theme, Dimensions, Platform) and text styles import by the keys in keys.md / tokens.md.
 - Skill test #2: `Mobile / Lesson — wrong answer` (Mobile-Soile 12:284 + Light 12:338) built 100% from library instances/styles/variables — audit: 0 issues.

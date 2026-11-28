@@ -1,6 +1,6 @@
 ---
 name: soile-design-system
-description: "v1.0.1 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, типографика Nunito, мобильные правила, правила консистентности. Use when building or editing any Soile screen, form, onboarding, lesson, paywall, profile, bottom sheet or mobile/desktop layout in the Soile Figma file (Soile_Adilet_Maxim, Mobile-Soile) or a product file that uses the Soile library; when choosing a Soile component, color, size, icon or token; when reviewing a Soile mockup for consistency. Собери экран Soile, мобильный макет, регистрация, вход, урок, экран тарифа, проверь макет по дизайн-системе."
+description: "v1.0.2 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, типографика Nunito, мобильные правила, правила консистентности. Use when building or editing any Soile screen, form, onboarding, lesson, paywall, profile, bottom sheet or mobile/desktop layout in the Soile Figma file (Soile_Adilet_Maxim, Mobile-Soile) or a product file that uses the Soile library; when choosing a Soile component, color, size, icon or token; when reviewing a Soile mockup for consistency. Собери экран Soile, мобильный макет, регистрация, вход, урок, экран тарифа, проверь макет по дизайн-системе."
 ---
 
 # Дизайн-система Soile — как собирать макеты
@@ -86,6 +86,12 @@ Desktop: фрейм 1440, Top nav (desktop), контейнер 1040 по цен
 ## Чего в системе нет
 
 Нет: Heading-компонента, Checkbox, Radio (кроме Plan card), Tag/Badge, Avatar (сейчас — круг surface decor/avatar), Modal/Bottom sheet общего вида, Select, Search, Empty state, Skeleton, Toast, Button Size=S, иконок Eye / Alert / Arrow / Plus / Search в основной библиотеке.
+Для уроков нет: **Word tile** (плитка слова для «собери предложение»), **Match pair** (пары «сопоставь»), **Dialogue bubble** (реплика диалога). Принятые замены (проверено в тесте 10 вопросов): плитки слов и пары — `Chip` (Selected = выбранное, высота 56 через `size/control-l`, слова в обёртке с `layoutWrap=WRAP`, gap 8); реплика — группа surface/card + border/default, radius 16, padding 16, текст Label/S (имя) + H3 (фраза) + Body/S (перевод). Всегда упоминай в отчёте, что это замена.
+
+### Известные ограничения библиотеки (сообщай пользователю, не обходи)
+- **Progress bar / Lesson header: значение прогресса нельзя менять в экране.** Ширина вложенного слоя `fill` в инстансе не переопределяется (Figma молча игнорирует resize), а свойства Value нет → во всех экранах урока одинаковый прогресс. Не детачить. Предложи добавить в Progress bar вариант `Value=0…10` (или свойство) и опубликовать библиотеку.
+- **Input: helper text во всех состояниях окрашен `text/error`.** Для обычной подсказки ставь `Show helper=false` (или используй только в State=Error) и предложи исправить мастер: Default/Focus → `text/secondary`.
+- **Chip** изначально задуман как плитка способа оплаты — для слов урока это замена (см. выше), не новый смысл компонента.
 Если задаче нужно что-то из этого: **не собирать из фреймов в экране.** Сказать, чего не хватает, предложить ближайший существующий компонент (например, Feedback sheet вместо диалога выхода) и, с согласия пользователя, добавить новый компонент в библиотеку по правилам ниже, затем обновить keys.md и changelog.
 
 ### Если нужно добавить компонент в систему
