@@ -1,13 +1,13 @@
 ---
 name: soile-design-system
-description: "v1.0.0 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, типографика Nunito, мобильные правила, правила консистентности. Use when building or editing any Soile screen, form, onboarding, lesson, paywall, profile, bottom sheet or mobile/desktop layout in the Soile Figma file (Soile_Adilet_Maxim, Mobile-Soile) or a product file that uses the Soile library; when choosing a Soile component, color, size, icon or token; when reviewing a Soile mockup for consistency. Собери экран Soile, мобильный макет, регистрация, вход, урок, экран тарифа, проверь макет по дизайн-системе."
+description: "v1.0.1 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, типографика Nunito, мобильные правила, правила консистентности. Use when building or editing any Soile screen, form, onboarding, lesson, paywall, profile, bottom sheet or mobile/desktop layout in the Soile Figma file (Soile_Adilet_Maxim, Mobile-Soile) or a product file that uses the Soile library; when choosing a Soile component, color, size, icon or token; when reviewing a Soile mockup for consistency. Собери экран Soile, мобильный макет, регистрация, вход, урок, экран тарифа, проверь макет по дизайн-системе."
 ---
 
 # Дизайн-система Soile — как собирать макеты
 
 Soile — приложение для изучения казахского: короткие уроки, дневная цель и серия, юниты, тариф Free/Plus, профиль. Стиль: **тёмно-синий, спокойный и минималистичный, одна жёлтая главная кнопка на экран**, индиго для прогресса и выбора, мятный/коралловый только для верно/неверно, скруглённый Nunito, карточки с радиусом 16 и тонкой рамкой. Казахская фраза — заголовок момента («Қош келдің!», «Дұрыс!»), английский — пояснение.
 
-Файл-источник: **Soile_Adilet_Maxim**, fileKey `V0MurGqrHpKaJed3I56nNW` (библиотека; иконки на странице Icons в этом же файле).
+Файл-источник: **Soile_Adilet_Maxim**, fileKey `V0MurGqrHpKaJed3I56nNW` — **опубликованная библиотека** (libraryKey `lk-443e1da72425e659c86cf19f5f5b569616bcf4c63edd94d9990aae19179c0098b15b159adcc61d1f8cef24d22f248b143ffc3f3c4f96c6c57429ab5fbc67e1dc`); иконки на странице Icons в этом же файле.
 Тестовый продуктовый файл: **Mobile-Soile**, fileKey `5x8jwAUBX2DS5DtNuxfN70` (страница Skill Test).
 
 ## Как устроен скилл
@@ -30,7 +30,7 @@ Soile — приложение для изучения казахского: к�
 5. **Иконки только из страницы Icons**, один стиль (outline, один залитый вектор, цвет — fill через `icon/*`). Не рисовать иконки в экране.
 6. **В одной строке лейаута — один размер контролов.** Поле 56 рядом с кнопкой L 56; не ставить Button M рядом с Input.
 7. **Одна Primary (жёлтая) кнопка на экран.** Причина: жёлтый — единственный сигнал «главное действие».
-8. **Страницы `——— Archive` (sandbox, draft) — не образец.** Не брать оттуда компоненты и не редактировать `draft (original desktop — do not edit)`.
+8. **Страницы `——— Archive` (sandbox, draft) и стили `_Legacy/…` — не образец.** Не брать оттуда компоненты/стили и не редактировать `draft (original desktop — do not edit)`.
 9. **Компонент с 0–1 использованием (keys.md, «Used on») не выбирать по умолчанию** — только если задача требует именно его.
 
 ## Каталог: что когда брать
@@ -96,6 +96,7 @@ Desktop: фрейм 1440, Top nav (desktop), контейнер 1040 по цен
 1. Прочитай правила и каталог здесь; открой keys.md / tokens.md / icons.md по мере надобности.
 2. Figma MCP: `create_session` с fileKey, загрузи навык `figma-use` (и `figma-generate-design` для экранов).
 3. Проверь, есть ли в целевом файле библиотека Soile: `get_libraries` → `search_design_system`. Есть — вставляй по ключам (`importComponentSetByKeyAsync`, `importVariableByKeyAsync`, `importStyleByKeyAsync`). Работаешь в самом файле-источнике — `getNodeByIdAsync(nodeId)`.
+   Проверь, что вставленные инстансы и стили — из библиотеки (`(await inst.getMainComponentAsync()).remote === true`). В Mobile-Soile есть старые локальные копии (страница `Soile components`) — их не использовать.
    **Библиотеки нет в файле** → скажи пользователю: «опубликуйте Soile (Assets → Publish) и подключите её к файлу». Не копируй систему в файл молча; локальную копию делай только по явной просьбе и отметь это в отчёте.
 4. Собери экран сверху вниз по анатомии выше, только инстансами + auto-layout-обёртками (у `createAutoLayout()` убирай белую заливку). Свойства — `setProperties` по имени до `#`.
 5. Снимок экрана → сверка: одна Primary, нет сырых HEX/чисел (все fills/strokes/padding/gap привязаны), текст ≥ 13 и только стили, тач-зоны ≥ 44, ничего не обрезано. Проверь Light: клон фрейма + Theme=Light.

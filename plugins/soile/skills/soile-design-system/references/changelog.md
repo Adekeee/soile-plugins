@@ -3,6 +3,12 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.0.1 — 2026-11-28
+- Library **published** (libraryKey `lk-443e1da7…`); verified from Mobile-Soile: components, variables (Theme, Dimensions, Platform) and text styles import by the keys in keys.md / tokens.md.
+- Skill test #2: `Mobile / Lesson — wrong answer` (Mobile-Soile 12:284 + Light 12:338) built 100% from library instances/styles/variables — audit: 0 issues.
+- Figma: `Legacy/*` text & paint styles → `_Legacy/*`, `Heading/Display XL` → `_Heading/Display XL (deprecated)` so they are no longer published (requires a re-publish).
+- SKILL.md: libraryKey, check `remote === true`, rule 8 covers `_Legacy` styles.
+
 ## 1.0.0 — 2026-11-28
 First release in the teacher's plugin format (`soile-plugins` marketplace → plugin `soile` → skill `soile-design-system`).
 - references/keys.md, tokens.md, icons.md with component/variable/style/icon keys exported from Figma; layout.md and mobile-guidelines.md kept.

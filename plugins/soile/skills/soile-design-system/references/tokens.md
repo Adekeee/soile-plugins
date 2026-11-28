@@ -2,7 +2,7 @@
 
 Source `V0MurGqrHpKaJed3I56nNW`. Import a variable in another file: `await figma.variables.importVariableByKeyAsync(KEY)`; a text style: `await figma.importStyleByKeyAsync(KEY)`. Bind colours with `figma.variables.setBoundVariableForPaint`, numbers with `node.setBoundVariable(prop, variable)`.
 
-**Bind only Theme, Dimensions, Platform.** Primitives are hidden from publishing. `Legacy / Soile colors` and `Legacy/*` styles are deprecated — never use.
+**Bind only Theme, Dimensions, Platform.** Primitives are hidden from publishing. `Legacy / Soile colors` (hidden) and `_Legacy/*` styles (not published) are deprecated — never use.
 
 ## Collections
 | Collection | key | Modes | Purpose |
@@ -112,6 +112,6 @@ Contrast (WCAG, checked 2026-11-28): all text pairs ≥ 4.5:1 in both themes (lo
 | Label/M | `130616602f4cd9ab0277d3e6173311220808539c` | Bold | 16/24 | Button M, input labels, list titles |
 | Label/S | `1eaccd45fbb9a4fe7528646d499531d444ec368e` | Bold | 14/20 | overlines, badges |
 | Caption | `ee1ba36c635338153bd33eedbce9ac5b95064930` | SemiBold | 13/16 | tab labels only (minimum size) |
-| ~~Heading/Display XL~~ | `f94cdc7dbd453ce84e052ed7c1e84e4dac05e5cf` | ExtraBold | 54/64 | DEPRECATED → Heading/Display + Platform=Desktop |
+| ~~_Heading/Display XL (deprecated)~~ | `f94cdc7dbd453ce84e052ed7c1e84e4dac05e5cf` | ExtraBold | 54/64 | not published; use Heading/Display + Platform=Desktop |
 
 Effect styles: none. The only shadow (Sticker) is part of the Sticker component.

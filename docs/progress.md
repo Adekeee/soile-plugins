@@ -45,8 +45,8 @@ Last update: 2026-11-28 (session 1)
 - [x] Mobile-Soile: same token fixes, Platform, icons converted, Input field 56
 
 ## Next (in order)
-0. [ ] **User:** publish the library (Assets → Publish in Soile_Adilet_Maxim) — needs a paid/Education plan; then replace local copies in Mobile-Soile with library instances
-0. [ ] **User:** rename GitHub repo `soile-design-skill` → `soile-plugins` (Settings → Repository name), then `git remote set-url origin https://github.com/Adekeee/soile-plugins.git`
+0. [x] **User:** publish the library (done; verified by key import from Mobile-Soile). Re-publish after the `_Legacy` rename (Assets → Publish in Soile_Adilet_Maxim) — needs a paid/Education plan; then replace local copies in Mobile-Soile with library instances
+0. [ ] **User (NOT DONE as of check — repo still soile-design-skill):** rename GitHub repo `soile-design-skill` → `soile-plugins` (Settings → Repository name), then `git remote set-url origin https://github.com/Adekeee/soile-plugins.git`
 0. [ ] Add Eye + Alert icons to the main library; add Input states Filled/Disabled + icon slot there (exist only in Mobile-Soile)
 0. [ ] Component doc frames (when to use / anatomy / do-don't) on Navigation, Cards & Lists, Lesson & Feedback pages (only Button has one)
 0. [ ] Decide on 0-use variants: Top bar Type=Back, Feedback sheet Type=Wrong (needed for planned screens — keep), Plan card, Top nav (1 use)
