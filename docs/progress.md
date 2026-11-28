@@ -1,0 +1,43 @@
+# Progress — Soile design system
+
+File: https://www.figma.com/design/V0MurGqrHpKaJed3I56nNW/Soile_Adilet_Maxim (key `V0MurGqrHpKaJed3I56nNW`)
+Last update: 2026-11-28 (session 1)
+
+## Done
+### Foundations
+- [x] Audit → `docs/audit.md`
+- [x] Primitives +12 (navy/25, 75, 100, 500, indigo/600, yellow/300, 500, amber/700, green/700, 50, red/600, 50)
+- [x] Theme collection: modes **Dark + Light** (light mode id `135:0`), all tokens mapped; new: action/primary-hover, action/primary-pressed, action/on-primary, action/disabled, border/focus, surface/hover
+- [x] Dimensions +: size/control-s 40, size/tap-min 44, size/top-bar 56, size/tab-bar 64, radius/xs 4, radius/xl 16, space/2; space/* scopes = GAP + WIDTH_HEIGHT
+- [x] Legacy: `Soile colors` → `Legacy / Soile colors (do not use)`; 17 paint styles → `Legacy/Color/*`; Manrope/Inter text styles → `Legacy/*`
+- [x] Text styles (Nunito): Heading/Display 40, Display XL 54 (desktop), H1 32, H2 24, H3 20, Body L/M/S, Label L/M/S, Caption 13
+- [x] Icons +10 (IDs in references/components.md)
+
+### Components
+- [x] Button 110:204 → 29 variants + Show icon/Icon props; filled labels bound to action/on-primary
+- [x] Navigation page 137:192: Icon button 139:168, Tab item 139:179, Tab bar 139:284, Top bar 139:306, Lesson header 139:307, Status bar 141:246, Sticker 141:250, Top nav (desktop) 143:998
+- [x] Lesson & Feedback page 137:194: Progress bar 138:160, Feedback sheet 138:183
+- [x] Cards & Lists page 137:193: Lesson card 140:156, Unit row 140:195, Stat card 140:212, List item 140:233, Plan card 140:252
+- [x] Button docs frame moved below the enlarged Button set
+
+### Screens
+- [x] Mobile screens page 137:195: Log in 142:156, Onboarding 1/3 142:210, Home 142:242, Lesson question 143:302, Lesson correct 143:345, Lesson complete 143:394, Plans 143:455, Profile 143:574, Home (Light) 143:719, Lesson (Light) 143:738
+- [x] Desktop / Home (new system) 143:1226 on Desktop screens (108:171)
+- [x] Pages renamed: `Key screens` → `Desktop screens`, `draft` → `draft (original desktop — do not edit)`
+
+### Skill & repo
+- [x] SKILL.md + 5 references, CLAUDE.md, design-system.md
+- [x] Plugin manifest `.claude-plugin/plugin.json` + `marketplace.json`, README, local git repo
+
+## Next (in order)
+1. [ ] Generic **Bottom sheet / Dialog** component (Quit lesson, Card declined) on Lesson & Feedback page
+2. [ ] Mobile: Lesson — wrong (Feedback sheet Wrong + Answer Wrong), Type the answer (Input), Quit lesson sheet
+3. [ ] Mobile: Sign up, Forgot password, Onboarding 2/3 and 3/3
+4. [ ] Mobile: Checkout, Processing, Card declined, Payment success; Profile settings, Lessons tab
+5. [ ] Redraw Foundations pages (Colors with Dark/Light columns, Typography with new ramp, Spacing with new sizes)
+6. [ ] Migrate Desktop screens text from Legacy Manrope styles to the Nunito ramp
+7. [ ] Push repo to GitHub (needs user's OK + repo name)
+
+## Issues / notes
+- Home content (800px) is taller than the viewport (716) — intentional scroll; last unit row is under the Tab bar.
+- Answer / Input / Chip / Toggle were made in an earlier pass; their states are fine but they don't have Pressed/Disabled yet.

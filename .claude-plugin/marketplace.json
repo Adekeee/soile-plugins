@@ -1,0 +1,11 @@
+{
+  "name": "soile-design-marketplace",
+  "owner": { "name": "Soile team" },
+  "plugins": [
+    {
+      "name": "soile-design",
+      "source": "./",
+      "description": "Soile design system skill for Claude (Figma, mobile-first)."
+    }
+  ]
+}
