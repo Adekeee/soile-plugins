@@ -61,3 +61,10 @@ Last update: 2026-11-28 (session 1)
 ## Issues / notes
 - Home content (800px) is taller than the viewport (716) — intentional scroll; last unit row is under the Tab bar.
 - Answer / Input / Chip / Toggle were made in an earlier pass; their states are fine but they don't have Pressed/Disabled yet.
+
+## Session 5 (2026-12-05) — evidence for the defense
+- [x] Installed plugin (soile@soile-plugins 1.0.1, from GitHub) used to build in **Prototype** `khfndUr7HJzqeHuNojoBl3`:
+  - page «Lessons — Unit 2 Greetings» (3:2): 10 mobile lesson screens, Light (built earlier, session 4)
+  - page «Desktop — built by skill» (9:2): Desktop / Home 9:335, Lesson 9:443, Plans 10:141, Profile 10:214 — 1440×1024, Theme=Dark + Platform=Desktop on root frames; audit 268 layers, 47 library instances, 0 issues
+  - "About this page" proof plates on both pages (10:321, 10:527)
+- [x] docs/DEFENSE.md — pitch, criteria mapping, demo script, Q&A
