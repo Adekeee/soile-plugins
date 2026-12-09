@@ -6,7 +6,11 @@
 | GitHub (маркетплейс плагинов) | https://github.com/Adekeee/soile-plugins |
 | Библиотека дизайн-системы (опубликована) | https://www.figma.com/design/V0MurGqrHpKaJed3I56nNW/Soile_Adilet_Maxim |
 | **Макеты, собранные скиллом** — файл Prototype | https://www.figma.com/design/khfndUr7HJzqeHuNojoBl3/Prototype |
-| ↳ страница «Lessons — Unit 2 Greetings» | 10 мобильных экранов урока, Light |
+| ↳ **00 · Read me** | документация: продукт, цели, легенда, флоу, таблица 35 экранов |
+| ↳ **01 · User flow** | блок-схема всего продукта с решениями Да/Нет |
+| ↳ **02 / 03 · Mobile — Light / Dark** | 28 экранов × 2 темы, 7 флоу, 3 урока; label, комментарий, стрелки, кликабельный прототип |
+| ↳ **04 / 05 · Desktop — Light / Dark** | 7 экранов × 2 темы, 2 флоу |
+| ↳ Archive: «Lessons — Unit 2 Greetings» | первый тест: 10 вопросов урока, Light |
 | ↳ страница «Desktop — built by skill» | 4 десктопных экрана: Home, Lesson, Plans, Profile, Dark |
 | Первые тесты скилла | https://www.figma.com/design/5x8jwAUBX2DS5DtNuxfN70/Mobile-Soile, страница Skill Test |
 

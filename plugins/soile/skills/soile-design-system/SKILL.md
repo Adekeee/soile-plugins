@@ -1,6 +1,6 @@
 ---
 name: soile-design-system
-description: "v1.0.2 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, типографика Nunito, мобильные правила, правила консистентности. Use when building or editing any Soile screen, form, onboarding, lesson, paywall, profile, bottom sheet or mobile/desktop layout in the Soile Figma file (Soile_Adilet_Maxim, Mobile-Soile) or a product file that uses the Soile library; when choosing a Soile component, color, size, icon or token; when reviewing a Soile mockup for consistency. Собери экран Soile, мобильный макет, регистрация, вход, урок, экран тарифа, проверь макет по дизайн-системе."
+description: "v1.1.0 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, типографика Nunito, мобильные правила, правила консистентности, UX-документация флоу (лейблы, комментарии, стрелки, prototype links, блок-схема). Use when building or editing any Soile screen, form, onboarding, lesson, paywall, profile, bottom sheet or mobile/desktop layout in the Soile Figma file (Soile_Adilet_Maxim, Mobile-Soile) or a product file that uses the Soile library; when choosing a Soile component, color, size, icon or token; when reviewing a Soile mockup for consistency. Собери экран Soile, мобильный макет, регистрация, вход, урок, экран тарифа, проверь макет по дизайн-системе, сделай флоу, user flow, прототип, блок-схема."
 ---
 
 # Дизайн-система Soile — как собирать макеты
@@ -19,6 +19,7 @@ Soile — приложение для изучения казахского: к�
 | references/icons.md | имена и ключи иконок, стиль, цвета | нужна иконка |
 | references/layout.md | анатомия мобильного экрана, сетка, брейкпоинты | собираешь экран |
 | references/mobile-guidelines.md | навигация, правила адаптации desktop → mobile, список экранов | мобильный экран или адаптация |
+| references/ux-documentation.md | label, note, стрелки, prototype links, flow, блок-схема, Read me — состав UX-проекта | **задача больше чем на один экран**, «флоу», «весь дизайн», «прототип» |
 | references/changelog.md | история версий | дописываешь версию |
 
 ## Железные правила
@@ -32,6 +33,7 @@ Soile — приложение для изучения казахского: к�
 7. **Одна Primary (жёлтая) кнопка на экран.** Причина: жёлтый — единственный сигнал «главное действие».
 8. **Страницы `——— Archive` (sandbox, draft) и стили `_Legacy/…` — не образец.** Не брать оттуда компоненты/стили и не редактировать `draft (original desktop — do not edit)`.
 9. **Компонент с 0–1 использованием (keys.md, «Used on») не выбирать по умолчанию** — только если задача требует именно его.
+10. **Флоу из нескольких экранов сдаётся только с UX-документацией**: label и note у каждого экрана, стрелки и prototype links между экранами, Sections по флоу, блок-схема и Read me (references/ux-documentation.md). Причина: без этого никто, кроме автора, не поймёт путь пользователя.
 
 ## Каталог: что когда брать
 
@@ -106,7 +108,8 @@ Desktop: фрейм 1440, Top nav (desktop), контейнер 1040 по цен
    **Библиотеки нет в файле** → скажи пользователю: «опубликуйте Soile (Assets → Publish) и подключите её к файлу». Не копируй систему в файл молча; локальную копию делай только по явной просьбе и отметь это в отчёте.
 4. Собери экран сверху вниз по анатомии выше, только инстансами + auto-layout-обёртками (у `createAutoLayout()` убирай белую заливку). Свойства — `setProperties` по имени до `#`.
 5. Снимок экрана → сверка: одна Primary, нет сырых HEX/чисел (все fills/strokes/padding/gap привязаны), текст ≥ 13 и только стили, тач-зоны ≥ 44, ничего не обрезано. Проверь Light: клон фрейма + Theme=Light.
-6. Отчитайся: что создано (id фреймов), какие несоответствия нашёл, что исправил.
+6. **Несколько экранов → UX-проект** (references/ux-documentation.md): label над каждым экраном, note под ним, стрелки переходов с подписями, prototype links + flow starting points, Sections по флоу, страница блок-схемы, страница Read me с таблицей экранов. Без этого флоу не считается готовым.
+7. Отчитайся: что создано (id фреймов), флоу и переходы, какие несоответствия нашёл, что исправил.
 
 ## Подводные камни Figma API (встречались в этом файле)
 - Скрытый инстанс (свойство visible=false) возвращает 0 детей — временно покажи его, чтобы изменить.

@@ -68,3 +68,14 @@ Last update: 2026-11-28 (session 1)
   - page «Desktop — built by skill» (9:2): Desktop / Home 9:335, Lesson 9:443, Plans 10:141, Profile 10:214 — 1440×1024, Theme=Dark + Platform=Desktop on root frames; audit 268 layers, 47 library instances, 0 issues
   - "About this page" proof plates on both pages (10:321, 10:527)
 - [x] docs/DEFENSE.md — pitch, criteria mapping, demo script, Q&A
+
+## Session 6 (2026-12-09) — full UX project (teacher notes) · skill 1.1.0
+Prototype `khfndUr7HJzqeHuNojoBl3`:
+- 00 · Read me (11:2, root 20:20): product, goals, legend, pages, flows, inventory of 35 screens, rules, how made
+- 01 · User flow (11:3, root 19:2): block diagram, 28 blocks, 33 arrows, legend
+- 02 · Mobile — Light (11:4): M-01…M-28 in 7 Sections, 28 labels + 28 notes, 41 arrows = 41 prototype links, 7 flow starts
+- 03 · Mobile — Dark (11:5): clone, Theme=Dark, links re-mapped (0 leaks)
+- 04 · Desktop — Light (11:6): D-01…D-07, 2 flows, 13 arrows/links; 05 · Desktop — Dark (11:7) clone
+- Doc kit (11:9): Doc / Screen label 11:39, Doc / Note 11:44 (local)
+- Earlier tests moved under «——— Archive (earlier skill tests)»
+- Audit: mobile 1146 layers / desktop 413 layers, 0 raw values, 0 local components

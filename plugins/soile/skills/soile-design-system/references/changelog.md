@@ -3,6 +3,12 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.1.0 — 2026-12-09
+Teacher feedback: a UX project needs comments per screen, links between screens, transition arrows, a label per screen, flows, documentation and a block diagram. Added as rules:
+- New reference **ux-documentation.md**: required parts (label, note, arrows, prototype links, Sections per flow, flowchart page, Read me with screen inventory), page structure, spacing, ID scheme (M-xx / D-xx), Dark page = clone of Light with re-linked reactions, pre-delivery checklist.
+- SKILL.md: iron rule 10 (multi-screen flows ship only with UX documentation), workflow step 6, description triggers «флоу, user flow, прототип, блок-схема».
+- Proven in **Prototype** `khfndUr7HJzqeHuNojoBl3`: 00 Read me, 01 User flow (28 blocks, 33 arrows), 02/03 Mobile Light/Dark (28 screens × 2, 7 flows, 3 lessons, 41 links each), 04/05 Desktop Light/Dark (7 screens × 2, 13 links each). Audit: 0 raw values, 0 local components.
+
 ## 1.0.2 — 2026-11-28
 Skill test #3 with the **installed plugin** (from GitHub, `soile@soile-plugins` 1.0.1) in a fresh file **Prototype** `khfndUr7HJzqeHuNojoBl3`: page «Lessons — Unit 2 Greetings», 10 lesson screens (choose translation, reverse, listen, type, fill gap, true/false, dialogue, match pairs, build sentence, wrong result), Light theme, 100% library instances/styles/variables — audit 0 issues.
 Errors found → rules (teacher guide §7):
