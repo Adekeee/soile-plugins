@@ -79,3 +79,13 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - Doc kit (11:9): Doc / Screen label 11:39, Doc / Note 11:44 (local)
 - Earlier tests moved under «——— Archive (earlier skill tests)»
 - Audit: mobile 1146 layers / desktop 413 layers, 0 raw values, 0 local components
+
+## Session 7 (2026-12-10) — skill 1.2.0: build scripts + UX project in the library file
+- Skill: new `scripts/` (01 pages + Doc kit … 11 Read me, 12 audit, export-keys) with the `SOILE` prelude (local-or-import by key, idempotent); new reference `ux-project-scripts.md`; SKILL.md references table + workflow steps 3 and 6.
+- Ran the scripts in **Soile_Adilet_Maxim** (`V0MurGqrHpKaJed3I56nNW`). New pages placed before `——— Archive`, nothing existing touched:
+  - ——— UX project 177:2 · 00 · Read me 177:3 (root 185:2) · 01 · User flow 177:4 (root 184:2) · 02 · Mobile — Light 177:5 · 03 · Mobile — Dark 177:6 · 04 · Desktop — Light 177:7 · 05 · Desktop — Dark 177:8 · Doc kit 177:9 (Doc / Screen label 177:10, Doc / Note 177:15)
+  - Mobile Light sections: Flow 1 178:2 … Flow 7 180:842; Dark: 181:1585 … 181:2562; Desktop Light: D1 182:2, D2 182:337; Desktop Dark: D1 183:510
+- Audit (all four pages): 0 issues, 0 instances outside the library, labels/notes complete; links 41 / 41 / 13 / 13; flow starts 7 / 7 / 2 / 2; Dark leaks 0.
+- Note: Doc kit components are local in the library file — they will be published with the next library publish (useful: other files can import them).
+- docs/Soile-defense-guide.pdf (9 pages): architecture, flow, block diagram, screenshots, scripts, teacher notes mapping, speech, demo, Q&A, checklist.
+

@@ -3,6 +3,14 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.2.0 — 2026-12-10
+Goal: the skill must repeat the whole UX project **from scratch** in any file or account, not only describe it.
+- New folder **scripts/**: 01 pages + Doc kit, 02–04 mobile screens (28), 05 mobile docs + links, 06 Dark clone, 07 desktop screens (7), 08 desktop docs + links, 09 Dark clone, 10 block diagram, 11 Read me, 12 audit, export-keys. Every script starts with the `SOILE` prelude: it resolves assets by key locally (inside the library file) or by import (any file with the library enabled), creates missing pages by name, and is idempotent (`{skipped:true}` if built).
+- New reference **ux-project-scripts.md**: run order, expected results, new-account setup (duplicate library → export-keys.js → replace keys), how to build a new flow with the same helpers, pitfalls (`loadAllPagesAsync` is forbidden in MCP → `page.loadAsync()`).
+- SKILL.md: references table lists the scripts, workflow step 3 (new account) and step 6 (whole project = run scripts), description triggers «весь дизайн с нуля, повтори проект в новом файле».
+- 12-audit.js: >1 Primary is an error, 0 Primary is info (lists, tabs, settings); arrows counted as vectors only.
+- Proven by running the scripts in the library file **Soile_Adilet_Maxim** itself (pages `——— UX project` … `Doc kit`, placed before `——— Archive`): Mobile 28 × 2 themes (41 links, 7 starts), Desktop 7 × 2 (13 links, 2 starts), block diagram 28 nodes / 33 arrows, Read me. Audit on all four pages: 0 issues, 0 instances outside the library, 0 missing labels/notes.
+
 ## 1.1.0 — 2026-12-09
 Teacher feedback: a UX project needs comments per screen, links between screens, transition arrows, a label per screen, flows, documentation and a block diagram. Added as rules:
 - New reference **ux-documentation.md**: required parts (label, note, arrows, prototype links, Sections per flow, flowchart page, Read me with screen inventory), page structure, spacing, ID scheme (M-xx / D-xx), Dark page = clone of Light with re-linked reactions, pre-delivery checklist.

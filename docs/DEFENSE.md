@@ -3,9 +3,11 @@
 ## Ссылки (открыть заранее во вкладках)
 | Что | Ссылка |
 |---|---|
+| **PDF-гайд по защите** (схема, flow, блок-схема, речь, вопросы) | [docs/Soile-defense-guide.pdf](Soile-defense-guide.pdf) |
+| **Основной файл: библиотека + весь UX-проект** | https://www.figma.com/design/V0MurGqrHpKaJed3I56nNW/Soile_Adilet_Maxim — страницы «——— UX project», 00 · Read me … 05 · Desktop — Dark, Doc kit (собраны скриптами скилла 1.2.0) |
 | GitHub (маркетплейс плагинов) | https://github.com/Adekeee/soile-plugins |
 | Библиотека дизайн-системы (опубликована) | https://www.figma.com/design/V0MurGqrHpKaJed3I56nNW/Soile_Adilet_Maxim |
-| **Макеты, собранные скиллом** — файл Prototype | https://www.figma.com/design/khfndUr7HJzqeHuNojoBl3/Prototype |
+| Первая сборка скиллом — файл Prototype | https://www.figma.com/design/khfndUr7HJzqeHuNojoBl3/Prototype |
 | ↳ **00 · Read me** | документация: продукт, цели, легенда, флоу, таблица 35 экранов |
 | ↳ **01 · User flow** | блок-схема всего продукта с решениями Да/Нет |
 | ↳ **02 / 03 · Mobile — Light / Dark** | 28 экранов × 2 темы, 7 флоу, 3 урока; label, комментарий, стрелки, кликабельный прототип |

@@ -1,6 +1,6 @@
 ---
 name: soile-design-system
-description: "v1.1.0 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, типографика Nunito, мобильные правила, правила консистентности, UX-документация флоу (лейблы, комментарии, стрелки, prototype links, блок-схема). Use when building or editing any Soile screen, form, onboarding, lesson, paywall, profile, bottom sheet or mobile/desktop layout in the Soile Figma file (Soile_Adilet_Maxim, Mobile-Soile) or a product file that uses the Soile library; when choosing a Soile component, color, size, icon or token; when reviewing a Soile mockup for consistency. Собери экран Soile, мобильный макет, регистрация, вход, урок, экран тарифа, проверь макет по дизайн-системе, сделай флоу, user flow, прототип, блок-схема."
+description: "v1.2.0 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, типографика Nunito, мобильные правила, правила консистентности, UX-документация флоу (лейблы, комментарии, стрелки, prototype links, блок-схема) и готовые скрипты, которые собирают весь UX-проект с нуля в любом файле. Use when building or editing any Soile screen, form, onboarding, lesson, paywall, profile, bottom sheet or mobile/desktop layout in the Soile Figma file (Soile_Adilet_Maxim, Mobile-Soile) or a product file that uses the Soile library; when choosing a Soile component, color, size, icon or token; when reviewing a Soile mockup for consistency. Собери экран Soile, мобильный макет, регистрация, вход, урок, экран тарифа, проверь макет по дизайн-системе, сделай флоу, user flow, прототип, блок-схема, весь дизайн с нуля, повтори проект в новом файле."
 ---
 
 # Дизайн-система Soile — как собирать макеты
@@ -20,6 +20,8 @@ Soile — приложение для изучения казахского: к�
 | references/layout.md | анатомия мобильного экрана, сетка, брейкпоинты | собираешь экран |
 | references/mobile-guidelines.md | навигация, правила адаптации desktop → mobile, список экранов | мобильный экран или адаптация |
 | references/ux-documentation.md | label, note, стрелки, prototype links, flow, блок-схема, Read me — состав UX-проекта | **задача больше чем на один экран**, «флоу», «весь дизайн», «прототип» |
+| references/ux-project-scripts.md | порядок запуска scripts/01…12, что возвращает каждый, новый аккаунт и ключи, как сделать свой флоу | «весь проект с нуля», «повтори в новом файле», новый флоу в том же оформлении |
+| scripts/*.js | готовый код для `use_figma`: страницы и Doc kit, 28 мобильных + 7 десктопных экранов, документация и links, Dark-клоны, блок-схема, Read me, аудит, export-keys | передавай текст файла в `use_figma` целиком, по порядку |
 | references/changelog.md | история версий | дописываешь версию |
 
 ## Железные правила
@@ -105,10 +107,12 @@ Desktop: фрейм 1440, Top nav (desktop), контейнер 1040 по цен
 2. Figma MCP: `create_session` с fileKey, загрузи навык `figma-use` (и `figma-generate-design` для экранов).
 3. Проверь, есть ли в целевом файле библиотека Soile: `get_libraries` → `search_design_system`. Есть — вставляй по ключам (`importComponentSetByKeyAsync`, `importVariableByKeyAsync`, `importStyleByKeyAsync`). Работаешь в самом файле-источнике — `getNodeByIdAsync(nodeId)`.
    Проверь, что вставленные инстансы и стили — из библиотеки (`(await inst.getMainComponentAsync()).remote === true`). В Mobile-Soile есть старые локальные копии (страница `Soile components`) — их не использовать.
+   **Новый аккаунт без доступа к библиотеке** → references/ux-project-scripts.md, раздел «Новый аккаунт» (дубликат библиотеки + export-keys.js).
    **Библиотеки нет в файле** → скажи пользователю: «опубликуйте Soile (Assets → Publish) и подключите её к файлу». Не копируй систему в файл молча; локальную копию делай только по явной просьбе и отметь это в отчёте.
 4. Собери экран сверху вниз по анатомии выше, только инстансами + auto-layout-обёртками (у `createAutoLayout()` убирай белую заливку). Свойства — `setProperties` по имени до `#`.
 5. Снимок экрана → сверка: одна Primary, нет сырых HEX/чисел (все fills/strokes/padding/gap привязаны), текст ≥ 13 и только стили, тач-зоны ≥ 44, ничего не обрезано. Проверь Light: клон фрейма + Theme=Light.
 6. **Несколько экранов → UX-проект** (references/ux-documentation.md): label над каждым экраном, note под ним, стрелки переходов с подписями, prototype links + flow starting points, Sections по флоу, страница блок-схемы, страница Read me с таблицей экранов. Без этого флоу не считается готовым.
+   **Весь проект с нуля** — не пиши код заново: запусти scripts/01…11 по порядку (references/ux-project-scripts.md), затем 12-audit.js на каждой странице. Для нового флоу бери из скриптов функции `screen`, `inst`, `arrow`, Doc kit и Dark-клон, меняй только данные.
 7. Отчитайся: что создано (id фреймов), флоу и переходы, какие несоответствия нашёл, что исправил.
 
 ## Подводные камни Figma API (встречались в этом файле)
