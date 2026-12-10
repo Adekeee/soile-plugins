@@ -4,7 +4,7 @@
 | Что | Ссылка |
 |---|---|
 | **PDF-гайд по защите** (схема, flow, блок-схема, речь, вопросы) | [docs/Soile-defense-guide.pdf](Soile-defense-guide.pdf) |
-| **Основной файл: библиотека + весь UX-проект** | https://www.figma.com/design/V0MurGqrHpKaJed3I56nNW/Soile_Adilet_Maxim — страницы «——— UX project», 00 · Read me … 05 · Desktop — Dark, Doc kit (собраны скриптами скилла 1.2.0) |
+| **Основной файл: библиотека + весь UX-проект** | https://www.figma.com/design/V0MurGqrHpKaJed3I56nNW/Soile_Adilet_Maxim — страницы «——— UX project», 00 · Read me … 05 · Desktop — Dark, Doc kit (60 мобильных экранов в 8 флоу + 7 десктопных, Light и Dark; собраны скриптами скилла 1.3.0) |
 | GitHub (маркетплейс плагинов) | https://github.com/Adekeee/soile-plugins |
 | Библиотека дизайн-системы (опубликована) | https://www.figma.com/design/V0MurGqrHpKaJed3I56nNW/Soile_Adilet_Maxim |
 | Первая сборка скиллом — файл Prototype | https://www.figma.com/design/khfndUr7HJzqeHuNojoBl3/Prototype |
@@ -15,6 +15,8 @@
 | ↳ Archive: «Lessons — Unit 2 Greetings» | первый тест: 10 вопросов урока, Light |
 | ↳ страница «Desktop — built by skill» | 4 десктопных экрана: Home, Lesson, Plans, Profile, Dark |
 | Первые тесты скилла | https://www.figma.com/design/5x8jwAUBX2DS5DtNuxfN70/Mobile-Soile, страница Skill Test |
+
+> Актуальные цифры, речь и сценарий демо — в PDF-гайде. Текст ниже описывает первую сборку в Prototype (до версии 1.2.0).
 
 ## Речь на 1 минуту
 > Soile — мобильное приложение для изучения казахского языка. Мы собрали для него компактную дизайн-систему в Figma: 20 компонентов, токены с темами Dark/Light и режимами Mobile/Desktop, шрифт Nunito, шкалу отступов на 4. Затем превратили наши договорённости в скилл для Claude: SKILL.md с железными правилами, каталогом «что когда брать» и справочниками с ключами компонентов и переменных. Скилл упакован в плагин и лежит на GitHub: он ставится двумя командами на любой компьютер и обновляется по версиям.

@@ -25,7 +25,8 @@ const page=await SOILE.page(PAGE); await figma.setCurrentPageAsync(page);
 const LIB=!!(await SOILE.cs('796738bfa6d9f57472aa5471e9902976cc92f736').then(b=>!b.remote).catch(()=>false)); // true inside the library file itself
 const pageOf=n=>{ while(n&&n.type!=='PAGE') n=n.parent; return n; };
 const frames=[]; for(const s of page.children.filter(n=>n.type==='SECTION')) for(const f of s.children.filter(n=>n.type==='FRAME'&&/^[MD]-\d+/.test(n.name))) frames.push(f);
-let layers=0, local=0, issues=[], primaryBad=[], noPrimary=[], noLabel=[], noNote=[], links=0;
+let layers=0, local=0, issues=[], primaryBad=[], noPrimary=[], noLabel=[], noNote=[];
+const idOf=Object.fromEntries(frames.map(f=>[f.id,f.name.split(' · ')[0]])), pairs=new Set(), broken=[]; // several triggers may lead to the same screen — one pair, one arrow
 const unbound=(n,k)=>Array.isArray(n[k])&&n[k].some(p=>p.visible!==false&&p.type==='SOLID'&&!p.boundVariables?.color);
 for(const f of frames){ const sec=f.parent; const id=f.name.split(' · ')[0];
   if(!sec.findOne(n=>n.name==='doc/label '+id)) noLabel.push(id); if(!sec.findOne(n=>n.name==='doc/note '+id)) noNote.push(id);
@@ -33,5 +34,6 @@ for(const f of frames){ const sec=f.parent; const id=f.name.split(' · ')[0];
   walk(f,false);
   for(const i of f.findAll(n=>n.type==='INSTANCE'&&n.parent.type!=='INSTANCE')){ const mc=await i.getMainComponentAsync(); const ok=mc&&(mc.remote||(LIB&&!/^0\d · /.test(pageOf(mc).name))); if(!ok) local++; }
   const prim=f.findAll(n=>n.type==='INSTANCE'&&/Variant=Primary/.test(n.mainComponent?.name||'')).length; const hasFb=!!f.findOne(n=>n.name==='feedback'); if(prim>1) primaryBad.push(id+':'+prim); else if(prim===0&&!hasFb) noPrimary.push(id); // 0 is allowed (lists, tabs, settings) — check by eye
-  links+=f.findAll(n=>'reactions' in n && n.reactions && n.reactions.length).length; }
-return {page:PAGE, screens:frames.length, layers, notFromLibrary:local, issues:issues.slice(0,20), issueCount:issues.length, morePrimaryThanOne:primaryBad, noPrimaryInfo:noPrimary, noLabel, noNote, links, arrows:page.findAll(n=>n.type==='VECTOR'&&n.name.startsWith('doc/arrow ')).length, flowStarts:page.flowStartingPoints.length};
+  for(const n of [f,...f.findAll(n=>'reactions' in n && n.reactions && n.reactions.length)]) for(const r of n.reactions||[]) for(const a of r.actions||[]) if(a.type==='NODE'){ const to=idOf[a.destinationId]; if(!to) broken.push(id+' '+n.name); else pairs.add(id+'>'+to); } }
+const ids=Object.values(idOf), from=new Set([...pairs].map(p=>p.split('>')[0])), to=new Set([...pairs].map(p=>p.split('>')[1]));
+return {page:PAGE, screens:frames.length, layers, notFromLibrary:local, issues:issues.slice(0,20), issueCount:issues.length, morePrimaryThanOne:primaryBad, noPrimaryInfo:noPrimary, noLabel, noNote, links:pairs.size, broken, unreachable:ids.filter(i=>!to.has(i)), deadEnds:ids.filter(i=>!from.has(i)), arrows:page.findAll(n=>n.type==='VECTOR'&&n.name.startsWith('doc/arrow ')).length, flowStarts:page.flowStartingPoints.length};

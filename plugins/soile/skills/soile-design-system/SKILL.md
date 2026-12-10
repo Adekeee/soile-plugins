@@ -1,6 +1,6 @@
 ---
 name: soile-design-system
-description: "v1.2.0 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, типографика Nunito, мобильные правила, правила консистентности, UX-документация флоу (лейблы, комментарии, стрелки, prototype links, блок-схема) и готовые скрипты, которые собирают весь UX-проект с нуля в любом файле. Use when building or editing any Soile screen, form, onboarding, lesson, paywall, profile, bottom sheet or mobile/desktop layout in the Soile Figma file (Soile_Adilet_Maxim, Mobile-Soile) or a product file that uses the Soile library; when choosing a Soile component, color, size, icon or token; when reviewing a Soile mockup for consistency. Собери экран Soile, мобильный макет, регистрация, вход, урок, экран тарифа, проверь макет по дизайн-системе, сделай флоу, user flow, прототип, блок-схема, весь дизайн с нуля, повтори проект в новом файле."
+description: "v1.3.0 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, типографика Nunito, мобильные правила, правила консистентности, UX-документация флоу (лейблы, комментарии, стрелки, prototype links, блок-схема) и готовые скрипты, которые собирают весь UX-проект с нуля в любом файле. Use when building or editing any Soile screen, form, onboarding, lesson, paywall, profile, bottom sheet or mobile/desktop layout in the Soile Figma file (Soile_Adilet_Maxim, Mobile-Soile) or a product file that uses the Soile library; when choosing a Soile component, color, size, icon or token; when reviewing a Soile mockup for consistency. Собери экран Soile, мобильный макет, регистрация, вход, урок, экран тарифа, проверь макет по дизайн-системе, сделай флоу, user flow, прототип, блок-схема, весь дизайн с нуля, повтори проект в новом файле."
 ---
 
 # Дизайн-система Soile — как собирать макеты
@@ -20,8 +20,8 @@ Soile — приложение для изучения казахского: к�
 | references/layout.md | анатомия мобильного экрана, сетка, брейкпоинты | собираешь экран |
 | references/mobile-guidelines.md | навигация, правила адаптации desktop → mobile, список экранов | мобильный экран или адаптация |
 | references/ux-documentation.md | label, note, стрелки, prototype links, flow, блок-схема, Read me — состав UX-проекта | **задача больше чем на один экран**, «флоу», «весь дизайн», «прототип» |
-| references/ux-project-scripts.md | порядок запуска scripts/01…12, что возвращает каждый, новый аккаунт и ключи, как сделать свой флоу | «весь проект с нуля», «повтори в новом файле», новый флоу в том же оформлении |
-| scripts/*.js | готовый код для `use_figma`: страницы и Doc kit, 28 мобильных + 7 десктопных экранов, документация и links, Dark-клоны, блок-схема, Read me, аудит, export-keys | передавай текст файла в `use_figma` целиком, по порядку |
+| references/ux-project-scripts.md | порядок запуска scripts/01…12 и режим REBUILD, что возвращает каждый, новый аккаунт и ключи, как сделать свой флоу | «весь проект с нуля», «повтори в новом файле», новый флоу в том же оформлении |
+| scripts/*.js | готовый код для `use_figma`: страницы и Doc kit, 60 мобильных (8 флоу, включая фичу «Сөйлесу») + 7 десктопных экранов, документация и links, Dark-клоны, блок-схема, Read me, аудит, export-keys | передавай текст файла в `use_figma` целиком, по порядку |
 | references/changelog.md | история версий | дописываешь версию |
 
 ## Железные правила
@@ -89,7 +89,8 @@ Desktop: фрейм 1440, Top nav (desktop), контейнер 1040 по цен
 
 ## Чего в системе нет
 
-Нет: Heading-компонента, Checkbox, Radio (кроме Plan card), Tag/Badge, Avatar (сейчас — круг surface decor/avatar), Modal/Bottom sheet общего вида, Select, Search, Empty state, Skeleton, Toast, Button Size=S, иконок Eye / Alert / Arrow / Plus / Search в основной библиотеке.
+Нет: Heading-компонента, Checkbox, Radio (кроме Plan card), Tag/Badge, Avatar (сейчас — круг surface decor/avatar), Modal/Bottom sheet общего вида, Select, Search, Empty state, Skeleton, Toast, Button Size=S, иконок Eye / Alert / Arrow / Plus / Search / Microphone в основной библиотеке.
+Принятые замены (проверены в 1.3.0): подтверждение вместо Dialog — отдельный экран (иконка в круге surface/raised 80, H1, Primary «остаться» + Button Danger outline «выйти»); ожидание вместо спиннера — Progress bar + текст; запись голоса вместо иконки микрофона — Speaker и Primary «Tap to speak».
 Для уроков нет: **Word tile** (плитка слова для «собери предложение»), **Match pair** (пары «сопоставь»), **Dialogue bubble** (реплика диалога). Принятые замены (проверено в тесте 10 вопросов): плитки слов и пары — `Chip` (Selected = выбранное, высота 56 через `size/control-l`, слова в обёртке с `layoutWrap=WRAP`, gap 8); реплика — группа surface/card + border/default, radius 16, padding 16, текст Label/S (имя) + H3 (фраза) + Body/S (перевод). Всегда упоминай в отчёте, что это замена.
 
 ### Известные ограничения библиотеки (сообщай пользователю, не обходи)

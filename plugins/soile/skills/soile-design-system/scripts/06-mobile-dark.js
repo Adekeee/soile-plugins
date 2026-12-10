@@ -1,4 +1,5 @@
 // 06 · Clone Mobile Light → Mobile Dark: Theme = Dark, re-link prototype links and flow starts to the clones
+const REBUILD=false;  // true = delete the dark clones and make them again from the light page (after any change in 02–05)
 // ===== Soile prelude (do not edit) =====
 // Resolves library assets by key. Works in the library file itself (local assets)
 // and in any file where the Soile library is enabled (import by key).
@@ -22,13 +23,14 @@ const SOILE=(()=>{ let idx=null;
 // ===== end prelude =====
 const light=await SOILE.page('02 · Mobile — Light'), dark=await SOILE.page('03 · Mobile — Dark');
 await figma.setCurrentPageAsync(light);
-if(dark.children.length) return {skipped:true,count:dark.children.length};
+if(dark.children.length){ if(!REBUILD) return {skipped:true,count:dark.children.length}; for(const n of [...dark.children]) n.remove(); }
 const pv=await SOILE.v('7f9d5f63c9405851cc3fccf547e400355e90bdf2');
 const THEME=await figma.variables.getVariableCollectionByIdAsync(pv.variableCollectionId); const DARK=THEME.modes.find(m=>m.name==='Dark').modeId;
 const map={}; const clones=[];
 for(const s of light.children.filter(n=>n.type==='SECTION')){ const c=s.clone(); dark.appendChild(c); c.x=s.x; c.y=s.y; clones.push(c);
   const of=s.children.filter(n=>n.type==='FRAME'), nf=c.children.filter(n=>n.type==='FRAME'); for(const o of of){ const n=nf.find(x=>x.name===o.name); if(n) map[o.id]=n.id; } }
 let modes=0, links=0;
+const raised=await SOILE.v('40ed1cbbca486f3f0e90376566e0a405f84f1c6f'); for(const c of clones) c.fills=[figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}},'color',raised)]; // dark section background, so arrow labels stay readable
 for(const c of clones){ const all=[c,...c.findAll(n=>!!n.explicitVariableModes && n.explicitVariableModes[THEME.id]!==undefined)]; for(const n of all){ try{ n.setExplicitVariableModeForCollection(THEME,DARK); modes++; }catch(e){} }
   for(const n of c.findAll(n=>'reactions' in n && n.reactions && n.reactions.length)){ const rs=n.reactions.map(r=>({...r,actions:(r.actions||[]).map(a=>a.type==='NODE'&&map[a.destinationId]?{...a,destinationId:map[a.destinationId]}:a)})); await n.setReactionsAsync(rs); links++; }
   c.name=c.name; }

@@ -89,3 +89,12 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - Note: Doc kit components are local in the library file — they will be published with the next library publish (useful: other files can import them).
 - docs/Soile-defense-guide.pdf (9 pages): architecture, flow, block diagram, screenshots, scripts, teacher notes mapping, speech, demo, Q&A, checklist.
 
+## Session 8 (2026-12-10) — skill 1.3.0: 32 more mobile screens + feature «Сөйлесу»
+- **Soile_Adilet_Maxim**, mobile only (desktop not touched, on request):
+  - 02 · Mobile — Light 177:5: 60 screens, 8 sections (Flow 1 178:2 … Flow 7 180:842, new Flow 8 197:2470). New screens M-29 197:1376 … M-60 197:2864. Home M-07 got the row `speaking entry`; M-19, M-23, M-25, M-26 moved right to keep the path order.
+  - 03 · Mobile — Dark 177:6: rebuilt clone, sections 199:2744 … 199:4780, section background surface/raised.
+  - 01 · User flow: new root 200:2 (46 nodes, 58 arrows). 00 · Read me: new root 201:1145 (67 screens, section 3 about the feature).
+- Audit both themes: 2350 layers, 0 issues, 0 outside the library, 113 links = 113 arrows, 0 broken, 0 dead ends, 8 flow starts.
+- docs/Soile-defense-guide.pdf updated (page about the feature, new numbers).
+- Prototype file still holds the older version (28 + 7 screens).
+- Next: library components Dialogue bubble, Dialog, Microphone icon; Value for Progress bar; republish the library.

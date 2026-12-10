@@ -3,6 +3,14 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.3.0 — 2026-12-10
+Goal: the project looked too small for a defense — show real product depth (errors, waiting, limits, retention) and one new feature, mobile only.
+- New **scripts/04b-mobile-more-screens.js**: 32 mobile screens. M-29…M-52 extend flows 1–7 (log-in error, password recovery, reminder, streak, locked unit, lesson preview, leave lesson, review mistakes, reply in a dialogue, plan comparison, Kaspi, processing, card declined, my words, achievements, goal, language). M-53…M-60 = **flow 8 «Сөйлесу»**, speaking practice. One row added to Home (M-07) as the entry.
+- 05: `ORDER` of screens, triggers `close`, `screen`, `text:…`, several triggers per link, delayed transition, staggered lanes, exit pills no longer overlap. 10: new branches (46 nodes / 58 arrows). 11: inventory generated from labels and notes. 05/06/10/11: `REBUILD` switch. 06: dark section background (arrow labels were unreadable on white).
+- 12-audit.js: unique link pairs = arrows, broken links, unreachable screens, dead ends.
+- SKILL.md: new agreed substitutes (Dialog → full screen, spinner → Progress bar, microphone → Speaker + Primary).
+- Proven in Soile_Adilet_Maxim: 60 screens × 2 themes, 2350 layers per theme, 0 issues, 0 instances outside the library, 113 links = 113 arrows, 0 dead ends.
+
 ## 1.2.0 — 2026-12-10
 Goal: the skill must repeat the whole UX project **from scratch** in any file or account, not only describe it.
 - New folder **scripts/**: 01 pages + Doc kit, 02–04 mobile screens (28), 05 mobile docs + links, 06 Dark clone, 07 desktop screens (7), 08 desktop docs + links, 09 Dark clone, 10 block diagram, 11 Read me, 12 audit, export-keys. Every script starts with the `SOILE` prelude: it resolves assets by key locally (inside the library file) or by import (any file with the library enabled), creates missing pages by name, and is idempotent (`{skipped:true}` if built).
