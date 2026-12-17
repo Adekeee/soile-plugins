@@ -8,7 +8,7 @@
 
 ## Project
 - Figma library: https://www.figma.com/design/V0MurGqrHpKaJed3I56nNW/Soile_Adilet_Maxim (key `V0MurGqrHpKaJed3I56nNW`); test file Mobile-Soile `5x8jwAUBX2DS5DtNuxfN70`. Edit through the Figma MCP (`use_figma`), `create_session` first.
-- GitHub: https://github.com/Adekeee/soile-plugins (repo name = marketplace name). Plugin `soile`, skill `soile-design-system`.
+- GitHub: https://github.com/Adekeee/soile-plugins (repo name = marketplace name). Plugin `soile`, four skills: `product-brainstorming` and `grilling` (third-party, never edit), `idea-to-flow`, `soile-design-system`.
 - User prefers action over plans, communicates in Russian.
 
 ## Rules

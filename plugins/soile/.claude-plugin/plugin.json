@@ -1,7 +1,17 @@
 {
   "name": "soile",
-  "description": "Дизайн-система Soile: правила сборки макетов в Figma, каталог компонентов, токены, UX-документация и скрипты сборки всего проекта с нуля",
-  "version": "1.3.0",
-  "author": { "name": "Adekeee" },
-  "keywords": ["figma", "design-system", "soile", "mobile"]
+  "description": "Soile: от идеи до макета. Четыре скилла: product-brainstorming, grilling, idea-to-flow и soile-design-system (дизайн-система и flow to design в Figma)",
+  "version": "1.4.0",
+  "author": {
+    "name": "Adekeee"
+  },
+  "keywords": [
+    "figma",
+    "figjam",
+    "design-system",
+    "soile",
+    "mobile",
+    "web",
+    "user-flow"
+  ]
 }

@@ -97,4 +97,16 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - Audit both themes: 2350 layers, 0 issues, 0 outside the library, 113 links = 113 arrows, 0 broken, 0 dead ends, 8 flow starts.
 - docs/Soile-defense-guide.pdf updated (page about the feature, new numbers).
 - Prototype file still holds the older version (28 + 7 screens).
-- Next: library components Dialogue bubble, Dialog, Microphone icon; Value for Progress bar; republish the library.
+- Next (then): library components, done in session 9.
+
+## Session 9 (2026-12-17) — skill 1.4.0: from idea to screens, four skills (exam CSE5134)
+- Plugin: product-brainstorming + grilling (unchanged, LICENSE), idea-to-flow (new), soile-design-system with «Flow to design» (scripts 20–22, references/arrows.md).
+- **Soile_Adilet_Maxim** `V0MurGqrHpKaJed3I56nNW`:
+  - Icons 108:163: 13 new icons (references/icons.md). New page «Heading, Alert & States» 212:2: Heading 212:9, Alert 212:34, Empty state 212:58, Skeleton 212:71.
+  - Progress bar 138:160: Value 0…100 (22 variants), fill proportional: existing screens now show 40 % of the track. Input: grey helper in Default/Focus. Nested bar exposed in Lesson header, Lesson card, Stat card.
+  - «Feature · Word notebook» 213:2: mobile section 213:3, web section 213:491, 8 screens × 2 themes each. «_service» 214:939: place for the FigJam arrow.
+- FigJam «Soile — Feature flows» `JHTbcPDBHs6YK6F0lsQUdg`: flowchart, 14 arrows, all labelled.
+- Checks: brief = flowchart = Figma for 8 of 8 codes; audit has no errors except the missing arrows; route dry run: 18 arrows, 0 crossings; builder tested on a second temporary feature (first build and rebuild).
+- Bug found by the test: refilled dark frames turned black. Fixed (the Theme mode is cleared and set again), the audit now checks theme colors.
+- Not checked: script 21 has not drawn real arrows yet (needs the pasted arrow); the theme fix was tested on a small example, not in a full rebuild; Kazakh phrases by a native speaker.
+- **Next:** 1) user republishes the library; 2) user pastes one FigJam arrow on «_service»; 3) run 21 for Word notebook, then 22, then screenshots.

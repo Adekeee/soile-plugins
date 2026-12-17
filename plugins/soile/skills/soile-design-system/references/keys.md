@@ -1,6 +1,6 @@
 # Soile — component keys
 
-Source file: **Soile_Adilet_Maxim** `V0MurGqrHpKaJed3I56nNW`. Exported 2026-11-28 (v1.0.0).
+Source file: **Soile_Adilet_Maxim** `V0MurGqrHpKaJed3I56nNW`. Exported 2026-11-28 (v1.0.0), updated 2026-12-17 (v1.4.0).
 
 How to insert (works in ANY file once the library is published):
 ```js
@@ -29,7 +29,7 @@ Used on: Primary 21 screens · Outline 7 · Ghost 2 · Success 2 · Danger 1 · 
 |---|---|---|---|
 | Input | 111:223 | `bb6417f3b50130213ec407dfae4de4b939726112` | `b43abbffc4e2c4239403cf5c3dd55b5d4ee6d9c3` |
 
-`State` Default (placeholder) / Focus / Error · `Label`, `Value`, `Helper text` TEXT · `Show helper` BOOLEAN. Field height 56 (`size/control-l`), width Fill. Used on 7+ screens.
+`State` Default (placeholder) / Focus / Error · `Label`, `Value`, `Helper text` TEXT · `Show helper` BOOLEAN. Helper colour: `text/secondary` in Default/Focus, `text/error` in Error. Field height 56 (`size/control-l`), width Fill. Used on 7+ screens.
 
 ## Answer (page Answer)
 | Answer | 111:181 | `7eb2787e0ec532089223c179b0041b59648f9c70` | `dd598df37c84c1a2200f4232cf2cf79c44850cde` |
@@ -64,7 +64,7 @@ Used on: Primary 21 screens · Outline 7 · Ghost 2 · Success 2 · Danger 1 · 
 ## Lesson & Feedback (page Lesson & Feedback)
 | Component | node id | set key | default variant key | Properties | Used on |
 |---|---|---|---|---|---|
-| Progress bar | 138:160 | `2debbb2d4195fe145e483bf65b449b2343b7b89a` | `5448a8aa81f513ba3013b582178852b5949adc76` | Tone Accent/Success. Resizing inner `fill` works only on a top-level instance; inside Lesson header it is ignored (no Value property yet) | 6 |
+| Progress bar | 138:160 | `2debbb2d4195fe145e483bf65b449b2343b7b89a` | `5448a8aa81f513ba3013b582178852b5949adc76` (Tone=Accent, Value=40) | Tone Accent/Success · **Value 0…100, step 10** (22 variants). The fill scales with the width. Nested in Lesson header, Lesson card, Stat card: exposed, set Value on the nested instance | 6 |
 | Feedback sheet | 138:183 | `b09489175e3a06702cb7b0963f8e3a2ae288a066` | `889d130e6ce7002248273fe4013a5a97249cb86a` | Type Correct/Wrong · Title · Message | 2 (Correct 1, Wrong 1 — Mobile-Soile) |
 
 ## Cards & Lists (page Cards & Lists)
@@ -75,6 +75,14 @@ Used on: Primary 21 screens · Outline 7 · Ghost 2 · Success 2 · Danger 1 · 
 | Stat card | 140:212 | `6c0d3644fd598f769ab5310592cd8db61b572be4` | `ead801a4544fefd36ce62d25cbcbce172911294b` | Type Progress/Value · Label · Value · Icon · Show icon | 4 |
 | List item | 140:233 | `8a00161078df49c34937cebb42a46a73dba27973` | `ddf54af774c3d700eae514488eb43ae8ccdc51f9` | State Default/Pressed · Title · Value · Show value · Show icon · Icon · Show chevron | 2 |
 | Plan card | 140:252 | `b51ec4ce1a3f61d5ff2c86d06a8d697c328e02ff` | `8bfb0fd3394ebabf0380b0851ccf5d307fc958e9` | Selected On/Off · Title · Price · Badge · Show badge | 1 |
+
+## Heading, Alert & States (page Heading, Alert & States, 212:2) — added in 1.4.0
+| Component | node id | set key | default variant key | Properties |
+|---|---|---|---|---|
+| Heading | 212:9 | `5625827f5a0b47f5a0dcb9570c03304780a7803d` | `38c8f9bbc6293490a9bc4c88dc5aa822e589e438` (L) · `2475798f9af738b9fd99a4d8c25c9a8324406a31` (M) | Size L/M · Title · Subtitle · Show subtitle. Width 480, resize freely |
+| Alert | 212:34 | `633835507cea52c20bcf1ab1ba443d7b7da53e51` | `e2965eea8cf9c45a7a66fc8c3b5e02143988a78c` (Info) | Tone Info/Success/Warning/Error · Title · Message · Show message. Width 320 or Fill |
+| Empty state | 212:58 | `cc64eb21f14a4c12e7d26b8b4955c95db5fe1bf8` | `7367565d9c584618f98faf347e9c8fc5632eac1f` (Empty) | Type Empty/Error · Icon (always set it) · Title · Message · Show action · nested Button exposed |
+| Skeleton | 212:71 | `2cd5d5395b8a79875f30315b60d7d679255bf781` | `53999a45758cdd1c5418ed64a41dc6e714848b64` (Line) | Type Line/Row/Card |
 
 ## Mobile-Soile test file (`5x8jwAUBX2DS5DtNuxfN70`)
 Local copies built before the library was published (page `Soile components`): Button 4:148, Input 4:189 (adds Filled / Disabled states + 44px icon tap area), Logo 4:21, Status bar 4:24. **Replace them with library instances after publishing.**

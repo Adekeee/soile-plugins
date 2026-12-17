@@ -3,6 +3,13 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.4.0 — 2026-12-17
+Goal: the plugin takes a feature from an idea to Figma screens with four skills (course task CSE5134).
+- New skills in the plugin: **product-brainstorming** (Anthropic, Apache 2.0) and **grilling** (Matt Pocock, MIT), copied unchanged with LICENSE; **idea-to-flow** (ours): brief.md + FigJam flowchart + check-flowchart.js.
+- This skill learned **flow to design**: new section in SKILL.md, `references/arrows.md`, scripts 20 (two sections, four copies of every screen in one call), 21 (arrows cloned from FigJam), 22 (audit brief = flowchart = Figma). The rules of the main project (M-xx, 390 × 844, Doc kit) stay for pages 00–05 only: iron rule 10.
+- Library: new components Heading, Alert, Empty state, Skeleton; 13 icons. Progress bar got Value 0…100 and scales with width (old screens now show 40 % of any width instead of fixed 96 px). Input helper text is grey in Default/Focus. Scripts 02 and 04b use the new variant name.
+- Rehearsal «Word notebook» found and fixed: a lane under a column taken by a branch, labels touching shapes in FigJam, old bend points of FigJam arrows, wide empty states on web, black background of dark screens after a rebuild (Theme mode is now cleared and set again; script 22 checks it).
+
 ## 1.3.0 — 2026-12-10
 Goal: the project looked too small for a defense — show real product depth (errors, waiting, limits, retention) and one new feature, mobile only.
 - New **scripts/04b-mobile-more-screens.js**: 32 mobile screens. M-29…M-52 extend flows 1–7 (log-in error, password recovery, reminder, streak, locked unit, lesson preview, leave lesson, review mistakes, reply in a dialogue, plan comparison, Kaspi, processing, card declined, my words, achievements, goal, language). M-53…M-60 = **flow 8 «Сөйлесу»**, speaking practice. One row added to Home (M-07) as the entry.
