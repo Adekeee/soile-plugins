@@ -20,6 +20,8 @@ for(const plat of F.platforms){const sec=page.children.find(n=>n.type==='SECTION
   const l=sec.children.find(n=>n.name==='Label · '+c),tx=l?l.findAllWithCriteria({types:['TEXT']}).map(t=>t.characters):[];if(tx[0]!==`${c} · ${name}`)E(`${plat} ${c}: label "${tx[0]}"`);if(!/^When: \S/.test(tx[1]||''))E(`${plat} ${c}: no "When:" line`);
   if(!sec.children.some(n=>n.name.startsWith('Note · '+c+' ')))E(`${plat} ${c}: no note`);}
  const ar=sec.children.filter(n=>n.type==='CONNECTOR'),code=id=>{const f=fr.find(f=>f.id===id);return f?f.name.match(/\/ ([A-Z]\d+) /)[1]:'?';},have=ar.map(a=>[code(a.connectorStart.endpointNodeId),code(a.connectorEnd.endpointNodeId),a.text.characters].join('|')),want=EDGES.map(e=>e.join('|'));
+ for(const a of ar)if(a.connectorLineType!=='STRAIGHT'||a.strokeWeight!==4||a.connectorStartStrokeCap!=='NONE'||a.connectorEndStrokeCap!=='ARROW_LINES'||a.text.fontName.family!=='Nunito'||a.text.fontSize!==(plat==='web'?32:24)||!(a.strokes[0].boundVariables&&a.strokes[0].boundVariables.color)||a.name!=='Arrow · '+a.text.characters)E(`${plat}: wrong arrow style in ${a.name}`);
+ if(ar.length!==EDGES.length)E(`${plat}: ${ar.length} arrows, ${EDGES.length} expected`);
  for(const w of want)if(!have.includes(w))E(`${plat}: no arrow ${w}`);for(const h of have)if(!want.includes(h))E(`${plat}: extra arrow ${h}`);
  out.counts[plat]={screens:fr.length,codes:Object.keys(BRIEF).length,arrows:ar.length,layers};}
 return out;

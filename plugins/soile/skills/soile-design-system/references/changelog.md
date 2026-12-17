@@ -3,6 +3,13 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.4.1 — 2026-12-17
+- First run of script 21 with a real arrow: 18 arrows, routes correct, but labels stayed Inter 16, because Figma ignores the font of an empty connector label. Now the text is set first; labels are 24 on mobile and 32 on web.
+- The second and third branch of one screen now start lower, because the label of the first branch covered their line. Script 21 reports labels that cover other arrows.
+- A second run of script 21 left one old arrow, because it took a feature arrow as the sample. Now the sample comes from `_service` first and all old arrows are removed.
+- Rebuild mode checked: arrows stay attached and theme colors stay right.
+- Script 22 checks the arrow style (line, weight, caps, font, token color, layer name).
+
 ## 1.4.0 — 2026-12-17
 Goal: the plugin takes a feature from an idea to Figma screens with four skills (course task CSE5134).
 - New skills in the plugin: **product-brainstorming** (Anthropic, Apache 2.0) and **grilling** (Matt Pocock, MIT), copied unchanged with LICENSE; **idea-to-flow** (ours): brief.md + FigJam flowchart + check-flowchart.js.

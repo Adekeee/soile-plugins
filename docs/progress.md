@@ -108,5 +108,11 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - FigJam «Soile — Feature flows» `JHTbcPDBHs6YK6F0lsQUdg`: flowchart, 14 arrows, all labelled.
 - Checks: brief = flowchart = Figma for 8 of 8 codes; audit has no errors except the missing arrows; route dry run: 18 arrows, 0 crossings; builder tested on a second temporary feature (first build and rebuild).
 - Bug found by the test: refilled dark frames turned black. Fixed (the Theme mode is cleared and set again), the audit now checks theme colors.
-- Not checked: script 21 has not drawn real arrows yet (needs the pasted arrow); the theme fix was tested on a small example, not in a full rebuild; Kazakh phrases by a native speaker.
-- **Next:** 1) user republishes the library; 2) user pastes one FigJam arrow on «_service»; 3) run 21 for Word notebook, then 22, then screenshots.
+- Not checked: Kazakh phrases by a native speaker.
+
+### Session 9, part 2 — skill 1.4.1
+- [x] Library republished by the user: 7 new or changed assets CURRENT, import tested in the Prototype file.
+- [x] FigJam arrow on «_service» (220:558). Never delete it.
+- [x] Script 21: 9 + 9 arrows in Word notebook. Fixed: label font (text first, then font), starts of far branches. Script 22: 0 errors.
+- [x] Refill of web A5 in place: both arrows stayed attached, colors right.
+- **Next:** rehearse the exam with another feature in a fresh chat; check Kazakh phrases with a native speaker.
