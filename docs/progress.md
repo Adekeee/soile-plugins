@@ -126,3 +126,12 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - Not updated: the test copy file `khfndUr7HJzqeHuNojoBl3` (old build of the scripts).
 - **Next:** rehearse the exam with another feature in a fresh chat; check Kazakh phrases with a native speaker.
 
+### Session 11 — skill 1.4.3: full flow audit
+- [x] All 4 screen pages audited (60 mobile + 8 desktop screens): dead ends, unreachable screens, broken links, visible controls without links.
+- [x] Fixed in light and dark: tabs and Top nav, × in lessons (→ M-37, Keep learning = Back) and dialogues (→ M-54), onboarding back, Google / Apple, email link, Home unit card, Settings → Daily goal (M-51 returns with Back), free situations → M-60. Desktop: Lessons link, avatar, lesson row, ×.
+- [x] New D-08 · Plus trial started (255:6349 light, 255:6415 dark) with label, note, arrows; D2 section 5300 wide. Desktop Edit profile removed, settings rows read-only. M-23 and D-05 Accuracy 100 %, no Review mistakes.
+- [x] Notes Next lines updated; lane arrows moved under the taller notes; mobile sections restacked with 300 gap. Read me rebuilt (60 + 8 screens). All notes re-applied with fonts loaded (blank → text fixed).
+- [x] Re-audit with the new 12-audit: 0 dead ends, 0 unreachable, 0 broken, 0 controls without link on all 4 pages. Syntax of all 17 scripts OK.
+- Left on purpose: word rows 2–6 in My words (only one sample word screen), locked units / lessons, Apple Pay method, plan cards (selection only).
+- **Next:** rehearse the exam with another feature in a fresh chat; check Kazakh phrases with a native speaker.
+

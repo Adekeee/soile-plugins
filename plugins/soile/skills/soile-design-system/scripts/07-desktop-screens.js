@@ -1,4 +1,4 @@
-// 07 · Desktop Light — D-01…D-07 in two flows (Platform = Desktop, Theme = Light)
+// 07 · Desktop Light — D-01…D-08 in two flows (Platform = Desktop, Theme = Light)
 // ===== Soile prelude (do not edit) =====
 // Resolves library assets by key. Works in the library file itself (local assets)
 // and in any file where the Soile library is enabled (import by key).
@@ -70,10 +70,10 @@ const s1=section('Flow D1 · Learning (desktop)',0,5);
   const fb=inst(C.feedback,'Type=Correct',{'Title':'Дұрыс! Correct','Message':'Рахмет — Thank you'},'feedback'); const sp=AL('VERTICAL','spacer'); f.appendChild(sp); sp.layoutSizingVertical='HUG'; const w=AL('VERTICAL','feedback 600'); f.appendChild(w); w.resize(600,100); w.counterAxisSizingMode='FIXED'; w.primaryAxisSizingMode='AUTO'; add(w,fb); sp.remove(); ids['D-04']=f.id; }
 { const f=screen(s1,4,'D-05','Lesson complete'); const c=container(f,600); c.counterAxisAlignItems='CENTER'; c.paddingTop=96; c.setBoundVariable('paddingTop',V.s48); gap(c,16,V.s16);
   const st=inst(C.sticker,null,{'Text':'Керемет!'},'sticker'); c.appendChild(st); st.rotation=-3; await txt(c,'Lesson complete!','h1','tp','title',true); await txt(c,'Introducing yourself · Lesson 3 of 8','bodyM','ts','subtitle',true);
-  const r=AL('HORIZONTAL','results'); add(c,r); gap(r,12,V.s12); for(const [l,v] of [['XP earned','+20'],['Accuracy','67%'],['Time','3:42']]){ const x=inst(C.stat,'Type=Value',{'Label':l,'Value':v,'Show icon':false}); r.appendChild(x); x.layoutSizingHorizontal='FILL'; }
-  add(c,inst(C.stat,'Type=Progress',{'Label':'Daily goal','Value':'9 / 10 min'})); add(c,inst(C.button,'Variant=Primary, Size=L, State=Default',{'Label':'Continue'},'button/primary')); add(c,inst(C.button,'Variant=Ghost, Size=M, State=Default',{'Label':'Review mistakes'},'button/ghost'));
+  const r=AL('HORIZONTAL','results'); add(c,r); gap(r,12,V.s12); for(const [l,v] of [['XP earned','+20'],['Accuracy','100%'],['Time','3:42']]){ const x=inst(C.stat,'Type=Value',{'Label':l,'Value':v,'Show icon':false}); r.appendChild(x); x.layoutSizingHorizontal='FILL'; }
+  add(c,inst(C.stat,'Type=Progress',{'Label':'Daily goal','Value':'9 / 10 min'})); add(c,inst(C.button,'Variant=Primary, Size=L, State=Default',{'Label':'Continue'},'button/primary')); // desktop flow shows no wrong answer → 100 %, no Review mistakes (lesson logic 1.4.2)
   ids['D-05']=f.id; }
-const s2=section('Flow D2 · Plans & profile (desktop)',1,2);
+const s2=section('Flow D2 · Plans & profile (desktop)',1,3);
 { const f=screen(s2,0,'D-06','Plans'); add(f,inst(C.topnav,'Active=Plans',{},'top nav')); const c=container(f);
   const h=AL('VERTICAL','heading'); add(c,h); gap(h,4,V.s4); await txt(h,'Choose your plan','h1','tp','title'); await txt(h,'Learn without limits with Soile Plus. Change or cancel any time.','bodyM','ts','subtitle');
   const pl=AL('HORIZONTAL','plans'); add(c,pl); gap(pl,16,V.s16); for(const [sel,pr] of [['On',{'Title':'Soile Plus · Yearly','Price':'24 990 ₸ / year · about 2 083 ₸ a month','Badge':'Save 30%'}],['Off',{'Title':'Soile Plus · Monthly','Price':'2 990 ₸ / month','Show badge':false}]]){ const p=inst(C.plan,'Selected='+sel,pr); pl.appendChild(p); p.layoutSizingHorizontal='FILL'; }
@@ -82,9 +82,13 @@ const s2=section('Flow D2 · Plans & profile (desktop)',1,2);
   ids['D-06']=f.id; }
 { const f=screen(s2,1,'D-07','Profile'); add(f,inst(C.topnav,'Active=Profile',{},'top nav')); const c=container(f);
   const u=AL('HORIZONTAL','user'); add(c,u); u.counterAxisAlignItems='CENTER'; gap(u,24,V.s24); const av=AL('HORIZONTAL','avatar'); av.resize(80,80); av.primaryAxisSizingMode='FIXED'; av.counterAxisSizingMode='FIXED'; av.primaryAxisAlignItems='CENTER'; av.counterAxisAlignItems='CENTER'; av.fills=[P(V.avatar)]; av.cornerRadius=999; bind(av,['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius'],V.rfull); const ai=figma.createText(); await ai.setTextStyleIdAsync(S.h2.id); ai.characters='A'; ai.fills=[P(V.tp)]; av.appendChild(ai); u.appendChild(av);
-  const nm=AL('VERTICAL','name'); u.appendChild(nm); nm.layoutSizingHorizontal='FILL'; gap(nm,4,V.s4); await txt(nm,'Aset','h1','tp','name'); await txt(nm,'Learning Kazakh since October 2026','bodyM','ts','since'); u.appendChild(inst(C.button,'Variant=Outline, Size=M, State=Default',{'Label':'Edit profile'},'button/outline'));
+  const nm=AL('VERTICAL','name'); u.appendChild(nm); nm.layoutSizingHorizontal='FILL'; gap(nm,4,V.s4); await txt(nm,'Aset','h1','tp','name'); await txt(nm,'Learning Kazakh since October 2026','bodyM','ts','since'); // no Edit profile: not in the concept (1.4.3)
   const st=AL('HORIZONTAL','stats'); add(c,st); gap(st,16,V.s16); for(const [l,v,ic] of [['Day streak','7',C.flame],['Total XP','840',C.target],['Lessons done','10',C.lessons],['Words learned','126',C.check]]){ const x=inst(C.stat,'Type=Value',{'Label':l,'Value':v,'Icon':ic.id}); st.appendChild(x); x.layoutSizingHorizontal='FILL'; }
-  const [m,s]=cols(c); await txt(m,'Settings','h3','tp','section title'); const g=group(m,'settings'); for(const [t,v,ic] of [['Daily goal','10 min',C.target],['Notifications','On',C.settings],['Interface language','English',C.profile]]) add(g,inst(C.list,'State=Default',{'Title':t,'Value':v,'Icon':ic.id}));
+  const [m,s]=cols(c); await txt(m,'Settings','h3','tp','section title'); const g=group(m,'settings'); for(const [t,v,ic] of [['Daily goal','10 min',C.target],['Notifications','On',C.settings],['Interface language','English',C.profile]]) add(g,inst(C.list,'State=Default',{'Title':t,'Value':v,'Icon':ic.id,'Show chevron':false})); // read-only on desktop; edited in the app (M-51, M-52)
   await txt(s,'Your plan','h3','tp','plan title'); add(s,inst(C.plan,'Selected=Off',{'Title':'Free','Price':'5 lessons a day','Show badge':false})); add(s,inst(C.button,'Variant=Primary, Size=L, State=Default',{'Label':'Upgrade to Plus'},'button/primary'));
   ids['D-07']=f.id; }
+{ const f=screen(s2,2,'D-08','Plus trial started'); f.primaryAxisAlignItems='CENTER'; const c=container(f,600); c.counterAxisAlignItems='CENTER'; gap(c,16,V.s16);
+  const st=inst(C.sticker,null,{'Text':'Құттықтаймыз!'},'sticker'); c.appendChild(st); st.rotation=-3; await txt(c,'Welcome to Soile Plus','h1','tp','title',true); await txt(c,'Your 7-day free trial has started. Unlimited lessons and offline mode are unlocked.','bodyM','ts','subtitle',true);
+  add(c,inst(C.button,'Variant=Primary, Size=L, State=Default',{'Label':'Start learning'},'button/primary'));
+  ids['D-08']=f.id; }
 return ids;

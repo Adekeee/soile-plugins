@@ -66,7 +66,7 @@ const D={ // id: [goal, user actions, edge cases]
 'M-20':['Lesson 5 starts: numbers.','Choose the meaning, Check.','Same rules as M-10.'],
 'M-21':['Quick true/false check of a fact.','Choose True or False, Check.','Only two options → larger tap targets.'],
 'M-22':['Produce a sentence (build from words).','Tap words in order; tap again to remove; Check.','Substitute: Chip (no Word tile component yet).'],
-'M-23':['Lesson 5 complete, goal exceeded.','Continue to the streak bonus.','If the goal was already reached today → skip M-43.'],
+'M-23':['Lesson 5 complete, goal exceeded.','Continue to the streak bonus.','If the goal was already reached today → skip M-43. No mistakes → Review mistakes is hidden.'],
 'M-24':['Paywall: compare plans, start a trial.','Open plan details, choose yearly or monthly; Try Plus free.','Already Plus → manage subscription instead of the CTA.'],
 'M-25':['Collect payment for the trial.','Choose card or Kaspi, fill the fields, Start free trial.','Empty or invalid field → Input Error before sending.'],
 'M-26':['Confirm success and what was unlocked.','Continue learning.','Receipt is also sent by email.'],
@@ -96,7 +96,7 @@ const D={ // id: [goal, user actions, edge cases]
 'M-50':['Show long-term progress and the next target.','Read; start the first dialogue; back.','New achievement → Sticker on Lesson complete.'],
 'M-51':['Change the goal without losing the streak.','Choose minutes, Save goal.','A lower goal today does not complete the day automatically.'],
 'M-52':['Use the app in a familiar language.','Choose a language, Save.','Text can be 30% longer in Russian — labels wrap, not cut.'],
-'M-53':['NEW FEATURE. Choose a real-life situation to talk about.','Open a situation; locked ones lead to Plus.','Microphone permission is asked on the first Tap to speak, not here.'],
+'M-53':['NEW FEATURE. Choose a real-life situation to talk about.','Open a situation; Plus ones and free ones after today’s dialogue lead to M-60.','Microphone permission is asked on the first Tap to speak, not here.'],
 'M-54':['Prepare: role, goal and useful phrases.','Listen to phrases, Start dialogue.','Finished before → shows the best pronunciation result.'],
 'M-55':['Hear the model and say the phrase aloud.','Listen, Tap to speak; or choose a reply without voice.','No microphone permission → explanation and link to settings.'],
 'M-56':['Show that the app is listening.','Speak, then Done (or stop automatically after silence).','Too quiet → "We can’t hear you, move closer".'],
@@ -112,14 +112,21 @@ const L=[ // [from, to, trigger layer(s) split by |, label, transition]
 ['M-08','M-09','unit/2','Open Unit 2'],['M-08','M-35','unit/3','Locked unit'],['M-08','M-07','tab/Home','Home tab'],['M-09','M-36','lesson/3','Lesson 3 preview'],['M-09','M-10','button/primary','Start lesson 3'],['M-09','M-16','lesson/4','Lesson 4'],['M-09','M-20','lesson/5','Lesson 5'],['M-09','M-08','back','Back'],
 ['M-36','M-10','button/primary','Start lesson'],['M-36','M-09','back','Back'],['M-35','M-09','button/primary','Go to Unit 2'],['M-35','M-08','back','Back'],['M-34','M-10','button/primary','Continue lesson'],['M-34','M-07','back','Back'],
 ['M-10','M-11','button/primary','Check','SMART'],['M-10','M-37','close','Close ×'],['M-11','M-12','feedback','Continue'],['M-12','M-13','button/primary','Check'],['M-13','M-14','button/primary','Check','SMART'],['M-14','M-15','feedback','Got it'],['M-15','M-38','button/ghost','Review mistakes'],['M-15','M-07','button/primary','Continue'],
-['M-38','M-39','button/primary','Try again'],['M-38','M-15','back','Back'],['M-39','M-07','feedback','Continue'],['M-37','M-10','button/primary','Keep learning'],['M-37','M-07','button/danger','Leave lesson'],
+['M-38','M-39','button/primary','Try again'],['M-38','M-15','back','Back'],['M-39','M-07','feedback','Continue'],['M-37','M-07','button/danger','Leave lesson'],
 ['M-16','M-17','button/primary','Check'],['M-17','M-18','button/primary','Check'],['M-18','M-40','button/primary','Check'],['M-40','M-41','button/primary','Check','SMART'],['M-41','M-19','feedback','Continue'],['M-19','M-09','button/primary','Continue'],
 ['M-20','M-21','button/primary','Check'],['M-21','M-22','button/primary','Check'],['M-22','M-42','button/primary','Check'],['M-42','M-23','button/primary','Check'],['M-23','M-43','button/primary','Continue'],['M-43','M-07','button/primary','Back to Home'],
 ['M-24','M-44','plan/yearly','Plan details'],['M-24','M-25','button/primary','Try Plus free'],['M-24','M-07','tab/Home','Home tab'],['M-44','M-25','button/primary','Try Plus free'],['M-44','M-24','back','Back'],['M-25','M-45','method/Kaspi','Choose Kaspi'],['M-25','M-46','button/primary','Start free trial'],['M-25','M-24','back','Back'],['M-45','M-46','button/primary','Send invoice'],['M-45','M-25','back|chip/Card','Back / Card'],
 ['M-46','M-26','screen','Paid (1.5 s)','DELAY'],['M-46','M-47','progress','Declined'],['M-46','M-25','button/ghost','Cancel'],['M-47','M-46','button/primary','Try again'],['M-47','M-45','chip/Kaspi','Choose Kaspi'],['M-47','M-25','back','Back'],['M-26','M-07','button/primary','Continue learning'],
 ['M-27','M-28','row/settings','Settings'],['M-27','M-48','text:Words learned','Words learned'],['M-27','M-50','text:Lessons done|text:Day streak|text:Total XP','Achievements'],['M-27','M-51','row/goal','Daily goal'],['M-27','M-24','row/plan','Your plan'],['M-27','M-07','tab/Home','Home tab'],
-['M-28','M-52','text:Interface language','Language'],['M-28','M-27','back','Back'],['M-28','M-03','button/outline','Log out'],['M-52','M-28','button/primary|back','Save / Back'],['M-48','M-49','button/primary|row/word 1','Open a word'],['M-48','M-27','back','Back'],['M-49','M-48','button/primary|back','Next / Back'],['M-50','M-53','row/First dialogue','First dialogue'],['M-50','M-27','back','Back'],['M-51','M-27','button/primary|back','Save / Back'],
+['M-28','M-52','text:Interface language','Language'],['M-28','M-27','back','Back'],['M-28','M-03','button/outline','Log out'],['M-52','M-28','button/primary|back','Save / Back'],['M-48','M-49','button/primary|row/word 1','Open a word'],['M-48','M-27','back','Back'],['M-49','M-48','button/primary|back','Next / Back'],['M-50','M-53','row/First dialogue','First dialogue'],['M-50','M-27','back','Back'],
 ['M-53','M-54','row/cafe','At a café'],['M-53','M-60','row/market|row/doctor|row/job','Plus situation'],['M-53','M-07','back','Back'],['M-54','M-55','button/primary','Start dialogue'],['M-54','M-53','back','Back'],['M-55','M-56','button/primary','Tap to speak'],['M-55','M-58','button/ghost','No voice now'],['M-55','M-54','close','Close ×'],['M-56','M-57','button/primary','Done'],['M-57','M-58','feedback','Continue'],['M-57','M-56','button/repeat','Say it again'],['M-58','M-59','button/primary','Say this reply'],['M-59','M-60','button/ghost','One more dialogue'],['M-59','M-07','button/primary','Continue'],['M-60','M-24','button/primary','See Plus'],['M-60','M-07','button/ghost','Back to Home']];
+// X · prototype links without canvas arrows (1.4.3 flow audit): tabs, back, close, alternative entries. 'BACK' = Figma "Back" action (returns to the screen it came from)
+const X=[['M-08','M-24','tab/Plans','Plans tab'],['M-08','M-27','tab/Profile','Profile tab'],['M-24','M-08','tab/Lessons','Lessons tab'],['M-24','M-27','tab/Profile','Profile tab'],['M-27','M-08','tab/Lessons','Lessons tab'],['M-27','M-24','tab/Plans','Plans tab'],
+['M-02','M-04','button/google','Continue with Google'],['M-03','M-07','button/apple','Continue with Apple'],['M-04','M-02','back','Back'],['M-05','M-04','back','Back'],['M-06','M-05','back','Back'],['M-31','M-32','row/Open the link on this phone','Open the link'],
+['M-07','M-09','unit/2','Unit 2'],['M-28','M-51','text:Daily goal','Daily goal'],['M-51','BACK','button/primary|back','Save / Back'],['M-53','M-60','row/family|row/taxi','Free dialogue already used today'],
+['M-37','BACK','button/primary','Keep learning'],['M-39','M-15','close','Close ×'],
+...['M-11','M-12','M-13','M-14','M-16','M-17','M-18','M-40','M-41','M-20','M-21','M-22','M-42'].map(id=>[id,'M-37','close','Close ×']),
+...['M-56','M-57','M-58'].map(id=>[id,'M-54','close','Close ×'])];
 // collect and order frames
 const frames={}; const secOf={}; const secs=page.children.filter(n=>n.type==='SECTION');
 for(const s of secs){ for(const f of s.children.filter(n=>n.type==='FRAME')){ const id=f.name.split(' · ')[0]; frames[id]=f; secOf[id]=s; }
@@ -133,7 +140,7 @@ for(const [id,f] of Object.entries(frames)){ const s=secOf[id]; if(!D[id]){ out.
   const l=LBL.createInstance(); s.appendChild(l); l.name='doc/label '+id; l.setExplicitVariableModeForCollection(THEME,MODE);
   const lk=Object.keys(l.componentProperties); l.setProperties({[lk.find(k=>k.startsWith('ID'))]:id,[lk.find(k=>k.startsWith('Name'))]:nameOf(id),[lk.find(k=>k.startsWith('Flow'))]:flowShort(id)});
   l.x=f.x; l.y=f.y-16-l.height; out.labels++;
-  const nexts=L.filter(x=>x[0]===id).map(x=>`${x[3]} → ${x[1]} ${nameOf(x[1])}`).join('\n')||'—';
+  const nexts=[...L,...X].filter(x=>x[0]===id).map(x=>x[1]==='BACK'?`${x[3]} → back to the previous screen`:`${x[3]} → ${x[1]} ${nameOf(x[1])}`).join('\n')||'—';
   const n=NOTE.createInstance(); s.appendChild(n); n.name='doc/note '+id; n.setExplicitVariableModeForCollection(THEME,MODE);
   const nk=Object.keys(n.componentProperties); const [g,a,e]=D[id]; n.setProperties({[nk.find(k=>k.startsWith('Goal'))]:g,[nk.find(k=>k.startsWith('User actions'))]:a,[nk.find(k=>k.startsWith('Next'))]:nexts,[nk.find(k=>k.startsWith('Edge'))]:e});
   n.x=f.x; n.y=f.y+f.height+24; noteBottom[id]=n.y+n.height; out.notes++; }
@@ -162,6 +169,9 @@ for(const [from,to,trig,lab,tr] of L){
 // section sizes + mode, restack
 for(const s of secs){ let mb=0, mr=0; for(const c of s.children){ mb=Math.max(mb,c.y+c.height); mr=Math.max(mr,c.x+c.width);} s.resizeWithoutConstraints(mr+120,mb+100); try{ s.setExplicitVariableModeForCollection(THEME,MODE);}catch(e){} }
 let y=0; for(const s of [...secs].sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}))){ s.x=0; s.y=y; y+=s.height+300; }
+for(const [from,to,trig] of X){ const f=frames[from], t=to==='BACK'?null:frames[to]; if(!f||(to!=='BACK'&&!t)){ out.missing.push('X '+from+'>'+to); continue; }
+  for(const one of trig.split('|')){ const node=one.startsWith('text:')?find(f,one):f.findOne(n=>n.name===one); if(!node){ out.missing.push('X trigger '+from+' '+one); continue; }
+    await node.setReactionsAsync([{trigger:{type:'ON_CLICK'},actions:[to==='BACK'?{type:'BACK'}:{type:'NODE',destinationId:t.id,navigation:'NAVIGATE',transition:TR.DEF,preserveScrollPosition:false}]}]); out.links++; } }
 page.flowStartingPoints=[['M-01','Flow 1 · Onboarding & sign up'],['M-07','Flow 2 · Home & course'],['M-10','Flow 3 · Lesson 3'],['M-16','Flow 4 · Lesson 4'],['M-20','Flow 5 · Lesson 5'],['M-24','Flow 6 · Plans & payment'],['M-27','Flow 7 · Profile & settings'],['M-53','Flow 8 · Speaking practice']].filter(([id])=>frames[id]).map(([id,name])=>({nodeId:frames[id].id,name}));
 out.starts=page.flowStartingPoints.length; out.screens=Object.keys(frames).length; out.pairs=L.length; out.sections=secs.map(s=>s.id+' '+Math.round(s.width)+'x'+Math.round(s.height)+' y'+Math.round(s.y)); out.exitOver=Object.entries(exitY).filter(([i,v])=>v>frames[i].y+860).map(x=>x[0]);
 return out;

@@ -3,6 +3,14 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.4.3 — 2026-12-19
+- Full flow audit of the main project (all 4 screen pages). Found: tabs in Tab bar went only to Home (M-08, M-24, M-27); × did nothing on 17 lesson and dialogue screens; no back on onboarding steps; Google / Apple sign-in, the email link row, the Home unit card, Daily goal in Settings and two free situations led nowhere; on desktop Top nav had no Lessons link, × and lesson rows did nothing, and «Try Plus free» was a dead end.
+- Fixed: every tab and Top nav link works; × in a lesson → M-37, Keep learning = Back (returns to the same question); × in a dialogue → M-54; M-51 Daily goal returns with Back to Profile or Settings; free situations after today's dialogue → M-60 (1 free dialogue a day).
+- New screen D-08 · Plus trial started (desktop, light and dark) after «Try Plus free», with label, note and arrows. Desktop Edit profile removed (not in the concept), desktop settings rows read-only (no chevron).
+- M-23 and D-05: their flows show no wrong answer, so Accuracy 100 % and no Review mistakes.
+- Scripts 05 and 08: list `X` of links without canvas arrows; notes list them in Next. 07 builds D-08; 11 Read me text; 12-audit counts Back, skips flow starts in `unreachable`, reports `controlsWithoutLink`.
+- Note texts are re-applied with Nunito loaded: otherwise lines with → rendered blank in screenshots.
+
 ## 1.4.2 — 2026-12-19
 - Lesson logic check of the main project (mobile and desktop, both themes). Match pairs (M-18): Answer tiles instead of Chip; a found pair is Correct (green) and locked, the current tap is Selected, Check stays Disabled until all pairs are found. Notes explain wrong pairs.
 - Every lesson bar showed 40 %. Now bar = answered questions / questions in the lesson (L3: 0-30-30-70-100, L4: 0-30-50-80-100, L5: 0-30-50-80, dialogue 30-30-50-80, onboarding 30-70-100). Daily goal bars match their text (7/10 → 70, 9/10 → 90 Accent, reached → 100 Success); unit bars 2/8 → 30.

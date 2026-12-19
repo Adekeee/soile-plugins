@@ -19,8 +19,8 @@
 | 04b-mobile-more-screens.js | M-29…M-52: дополнения к флоу 1–7 (ошибки, восстановление пароля, серия, разбор ошибок, Kaspi, отказ карты, слова, достижения); M-53…M-60: флоу 8 «Сөйлесу»; на Home добавляется строка-вход в фичу | 32 id |
 | 05-mobile-docs-and-links.js | порядок экранов (`ORDER`), label + note, стрелки, плашки выхода, prototype links, flow starts | labels 60, notes 60, arrows 113, starts 8, missing [] |
 | 06-mobile-dark.js | клон страницы 02 → 03, Theme = Dark, перепривязка links и starts | leaks 0 |
-| 07-desktop-screens.js | D-01…D-07, Platform = Desktop | 7 id |
-| 08-desktop-docs-and-links.js | документация, стрелки и links на десктопе | links 13, starts 2 |
+| 07-desktop-screens.js | D-01…D-08, Platform = Desktop | 8 id |
+| 08-desktop-docs-and-links.js | документация, стрелки и links на десктопе; `X` — ссылки без стрелок (Top nav, ×, строка урока) | links 27, starts 2 |
 | 09-desktop-dark.js | клон 04 → 05, Theme = Dark | leaks 0 |
 | 10-user-flow-diagram.js | блок-схема: 46 блоков, 58 стрелок, ромбы-решения, легенда | nodes 46, arrows 58 |
 | 11-read-me.js | Read me: продукт, цели, новая фича, легенда, страницы, флоу, правила; инвентарь экранов собирается сам из label и note | mobile 60, desktop 7, noGoal [] |

@@ -79,5 +79,5 @@ ids['M-21']=(await q(s5,1,'M-21','L5 · Q2 True or false','True or false?','Үш
   const bk=AL('HORIZONTAL','word bank'); add(c,bk); bk.layoutWrap='WRAP'; bk.itemSpacing=8; bk.counterAxisSpacing=8; bind(bk,['itemSpacing','counterAxisSpacing'],V.s8);
   for(const w of ['бар','ағам','бес','әке']){ const ch=chip(w,'Default'); bk.appendChild(ch); ch.resize(104,56); ch.setBoundVariable('height',V.ctl); }
   bottom(f,[['primary','Check']]); ids['M-22']=f.id; }
-ids['M-23']=(await complete(s5,3,'M-23','Numbers 1–10 · Lesson 5 of 8','+20','75%','4:10','14 / 10 min','Success')).id;
+ids['M-23']=(await complete(s5,3,'M-23','Numbers 1–10 · Lesson 5 of 8','+20','100%','4:10','14 / 10 min','Success')).id;
 return ids;
