@@ -160,3 +160,9 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - [x] Block diagram on 01 · User flow: frame 283:449 «Speaking task — user flow (block diagram)» under the main diagram, same elements, 34 arrows, lanes A–D.
 - [x] Defence notes: soile-product/features/speaking-task/speaking-task-defence.pdf.
 - [x] Skill 1.7.0.
+
+## Session 12d (2026-12-19) — Speaking task linked with Home and Plans
+- [x] M-07 Home (02, 03): two rows under «Сөйлесу» in the card «speaking entry»: «Айтып бер · Speaking task · Exam» → A1, «My progress · Speaking» → D1 of Flow 9. D-01 Home (04, 05): card «speaking task entry» in the sidebar with the same two rows → Flow D3.
+- [x] Back from the feature: C1 Continue → Home of the same page, B3 See Plus → Plans (M-24 / D-06). A1 and D1 back = Back action.
+- Note: M-07 content was already taller than the screen (scroll); now 880/716, units below the fold.
+- Careful: rerunning 24-flow-to-project.js recreates Flow 9 / D3 with new ids — the Home rows then point to deleted frames and Continue / See Plus lose their links. Relink after a rerun.
