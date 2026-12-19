@@ -20,8 +20,6 @@
 или вызовите их по имени: `/soile:idea-to-flow`.
 Нужен подключённый Figma MCP (официальный плагин Figma для Claude) с доступом к файлу `V0MurGqrHpKaJed3I56nNW`.
 
-Материалы для защиты проекта (ссылки на макеты, собранные скиллом, сценарий демо, вопросы): [docs/DEFENSE.md](docs/DEFENSE.md) и PDF-гайд [docs/Soile-defense-guide.pdf](docs/Soile-defense-guide.pdf)
-
 Подробная инструкция для нового пользователя (доступ к Figma, установка в десктопном приложении, примеры задач, проверка): [docs/HOW-TO-USE.md](docs/HOW-TO-USE.md)
 
 ## Обновление
