@@ -166,3 +166,8 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - [x] Back from the feature: C1 Continue → Home of the same page, B3 See Plus → Plans (M-24 / D-06). A1 and D1 back = Back action.
 - Note: M-07 content was already taller than the screen (scroll); now 880/716, units below the fold.
 - Careful: rerunning 24-flow-to-project.js recreates Flow 9 / D3 with new ids — the Home rows then point to deleted frames and Continue / See Plus lose their links. Relink after a rerun.
+
+## Session 12e (2026-12-19) — Speaking task: missing states
+- [x] C1 rebuilt without the player (alert «Your recording is saved»). New state screens, lane «S · States for the prototype»: A1b another task, B1a recording just started (0:00 → B1 after 3 s), B2b playing (Play ↔ playing), C1a analysis just started (→ C1 after 2 s → C2), C2b corrected version playing. Mobile C2b tweak applied (498/518).
+- [x] Links 52 per platform × theme on the feature page; recopied to 02–05 (sections 294:3598, 294:4757, 294:5911, 294:7330, 18 frames, 54 links incl. Continue → Home and See Plus → Plans), Home rows relinked.
+- Brief, flowchart and audit not updated for the state screens (user asked for screens only).

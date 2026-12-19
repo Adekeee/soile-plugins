@@ -33,7 +33,7 @@ for(const[pname,plat,th,title]of PAGES){const pg=figma.root.children.find(p=>p.n
   const fix=e=>{const t=map[e.endpointNodeId];return e.position?{endpointNodeId:t.id,position:e.position}:{endpointNodeId:t.id,magnet:e.magnet};};c.connectorStart=fix(n.connectorStart);c.connectorEnd=fix(n.connectorEnd);arrows++;}
  const ids=new Set(frames.map(f=>f.id)),byCode=c=>frames.find(f=>f.name.includes(' / '+c+' · '));
  const relink=async()=>{for(const f of frames)for(const x of[f,...f.findAll(()=>true)])if(x.reactions&&x.reactions.length){const r=x.reactions[0],a=r.actions&&r.actions[0];if(!a||a.type!=='NODE'||ids.has(a.destinationId))continue;
-   const d=await figma.getNodeByIdAsync(a.destinationId),code=d&&(d.name.match(/ \/ ([A-Z]\d+) · /)||[])[1];if(code&&byCode(code))await x.setReactionsAsync([{trigger:r.trigger,actions:go(byCode(code).id)}]);}};
+   const d=await figma.getNodeByIdAsync(a.destinationId),code=d&&(d.name.match(/ \/ ([A-Z]\d+[a-z]?) · /)||[])[1];if(code&&byCode(code))await x.setReactionsAsync([{trigger:r.trigger,actions:go(byCode(code).id)}]);}};
  await relink();await relink();   // links inside nested instances (Empty state action) take a second pass
  for(const n of ss.children.filter(n=>n.type==='FRAME'&&n.name.endsWith(' · '+th)&&n.reactions.length)){const c=map[n.id];   // a clone loses the links of the frame itself (timeouts)
   await c.setReactionsAsync(n.reactions.map(r=>({trigger:r.trigger,actions:(r.actions||[]).map(x=>x.type==='NODE'&&map[x.destinationId]?{...x,destinationId:map[x.destinationId].id}:x)})));}
