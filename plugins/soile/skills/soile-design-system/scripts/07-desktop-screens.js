@@ -70,7 +70,7 @@ const s1=section('Flow D1 · Learning (desktop)',0,5);
   const fb=inst(C.feedback,'Type=Correct',{'Title':'Дұрыс! Correct','Message':'Рахмет — Thank you'},'feedback'); const sp=AL('VERTICAL','spacer'); f.appendChild(sp); sp.layoutSizingVertical='HUG'; const w=AL('VERTICAL','feedback 600'); f.appendChild(w); w.resize(600,100); w.counterAxisSizingMode='FIXED'; w.primaryAxisSizingMode='AUTO'; add(w,fb); sp.remove(); ids['D-04']=f.id; }
 { const f=screen(s1,4,'D-05','Lesson complete'); const c=container(f,600); c.counterAxisAlignItems='CENTER'; c.paddingTop=96; c.setBoundVariable('paddingTop',V.s48); gap(c,16,V.s16);
   const st=inst(C.sticker,null,{'Text':'Керемет!'},'sticker'); c.appendChild(st); st.rotation=-3; await txt(c,'Lesson complete!','h1','tp','title',true); await txt(c,'Introducing yourself · Lesson 3 of 8','bodyM','ts','subtitle',true);
-  const r=AL('HORIZONTAL','results'); add(c,r); gap(r,12,V.s12); for(const [l,v] of [['XP earned','+20'],['Accuracy','90%'],['Time','3:42']]){ const x=inst(C.stat,'Type=Value',{'Label':l,'Value':v,'Show icon':false}); r.appendChild(x); x.layoutSizingHorizontal='FILL'; }
+  const r=AL('HORIZONTAL','results'); add(c,r); gap(r,12,V.s12); for(const [l,v] of [['XP earned','+20'],['Accuracy','67%'],['Time','3:42']]){ const x=inst(C.stat,'Type=Value',{'Label':l,'Value':v,'Show icon':false}); r.appendChild(x); x.layoutSizingHorizontal='FILL'; }
   add(c,inst(C.stat,'Type=Progress',{'Label':'Daily goal','Value':'9 / 10 min'})); add(c,inst(C.button,'Variant=Primary, Size=L, State=Default',{'Label':'Continue'},'button/primary')); add(c,inst(C.button,'Variant=Ghost, Size=M, State=Default',{'Label':'Review mistakes'},'button/ghost'));
   ids['D-05']=f.id; }
 const s2=section('Flow D2 · Plans & profile (desktop)',1,2);

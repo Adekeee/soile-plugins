@@ -5,7 +5,7 @@
 const F={feature:'Feature name',area:'Area',desc:'One line about the feature',platforms:['mobile','web'],rebuild:[]};
 // main: the main path, left to right. branches: one row each, under the screen "from".
 const LANES=[{id:'A',name:'Lane name',main:['A1'],branches:[]}];
-// S: code → {n name, w "When:", notes [[tone,title,text]], top {type Title|Back,title}, lesson 0…100, tab, center, b blocks, act [[variant,label]], web {w 600|1040, b, aside}}
+// S: code → {n name, w "When:", notes [[tone,title,text]], top {type Title|Back,title}, lesson 0…100 (answered of all, so the first question is 0), tab, center, b blocks, act [[variant,label]], web {w 600|1040, b, aside}}
 const S={A1:{n:'Screen',w:'opened the app',notes:[['Info','Why','…']],top:{type:'Title',title:'…'},tab:'Lessons',b:[['body','…']],act:[['Primary','Continue']]}};
 // ===== ENGINE (do not edit) =====
 const LIB=(()=>{let x=null;const skip=p=>/^draft|^0\d · |^——— |^Feature · |^UX Research/.test(p.name);

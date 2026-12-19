@@ -50,7 +50,7 @@ async function complete(sec,i,id,lesson,xp,acc,time,goal,goalTone){ const f=scre
   const s=inst(C.sticker,null,{'Text':'Керемет!'},'sticker'); c.appendChild(s); s.rotation=-3; await txt(c,'Lesson complete!','h1','tp','title',true); await txt(c,lesson,'bodyM','ts','subtitle',true);
   const r=AL('HORIZONTAL','results'); add(c,r); gap(r,8,V.s8); for(const [l,v] of [['XP earned',xp],['Accuracy',acc],['Time',time]]){ const x=inst(C.stat,'Type=Value',{'Label':l,'Value':v,'Show icon':false}); r.appendChild(x); x.layoutSizingHorizontal='FILL'; }
   add(c,inst(C.stat,'Type=Progress',{'Label':goalTone==='Success'?'Daily goal reached':'Daily goal','Value':goal},'daily goal'));
-  bottom(f,[['primary','Continue'],['ghost','Review mistakes']]); return f; }
+  bottom(f,acc==='100%'?[['primary','Continue']]:[['primary','Continue'],['ghost','Review mistakes']]); return f; }
 const ids={};
 // Flow 3 · Lesson 3 Introducing yourself
 const s3=section('Flow 3 · Lesson 3 «Introducing yourself»',2,6);
@@ -59,14 +59,15 @@ ids['M-11']=(await q(s3,1,'M-11','L3 · Q1 Correct','Choose the right meaning','
 { const {f,c,pr}=lessonScreen(s3,2,'M-12','L3 · Q2 Listen'); await txt(pr,'Tap to listen and choose what you hear','bodyM','ts','instruction',true); pr.appendChild(inst(C.iconBtn,'Style=Filled, State=Default',{'Icon':C.speaker.id},'play audio')); await answers(c,[['Қайырлы кеш','Default'],['Қайырлы таң','Selected'],['Сау болыңыз','Default'],['Қош келдіңіз','Default']]); bottom(f,[['primary','Check']]); ids['M-12']=f.id; }
 { const {f,c,pr}=lessonScreen(s3,3,'M-13','L3 · Q3 Type'); await txt(pr,'Translate into English','bodyM','ts','instruction',true); await txt(pr,'Менің атым Әсет','h1','tp','word',true); add(c,inst(C.input,'State=Focus',{'Label':'Your answer','Value':'My name Aset','Show helper':false},'input/answer')); bottom(f,[['primary','Check']]); ids['M-13']=f.id; }
 { const {f,c,pr}=lessonScreen(s3,4,'M-14','L3 · Q3 Wrong'); await txt(pr,'Translate into English','bodyM','ts','instruction',true); await txt(pr,'Менің атым Әсет','h1','tp','word',true); add(c,inst(C.input,'State=Error',{'Label':'Your answer','Value':'My name Aset','Show helper':true,'Helper text':'Almost — a word is missing.'},'input/answer')); fb(f,'Wrong','Not quite','Correct: My name is Aset.'); ids['M-14']=f.id; }
-ids['M-15']=(await complete(s3,5,'M-15','Introducing yourself · Lesson 3 of 8','+20','90%','3:42','9 / 10 min','Accent')).id;
+ids['M-15']=(await complete(s3,5,'M-15','Introducing yourself · Lesson 3 of 8','+20','67%','3:42','9 / 10 min','Accent')).id;
 // Flow 4 · Lesson 4 My family
 const s4=section('Flow 4 · Lesson 4 «My family»',3,4);
 ids['M-16']=(await q(s4,0,'M-16','L4 · Q1 Choose meaning','Choose the right meaning','Ана',null,[['Father','Default'],['Sister','Default'],['Mother','Selected'],['Grandmother','Default']])).id;
 { const {f,c,pr}=lessonScreen(s4,1,'M-17','L4 · Q2 Fill the gap'); await txt(pr,'Fill in the blank','bodyM','ts','instruction',true); await txt(pr,'Бұл менің ___ .','h1','tp','sentence',true); await txt(pr,'This is my father.','bodyM','ts','translation',true); await answers(c,[['Ана','Default'],['Әке','Selected'],['Аға','Default'],['Әпке','Default']]); bottom(f,[['primary','Check']]); ids['M-17']=f.id; }
 { const {f,c,pr}=lessonScreen(s4,2,'M-18','L4 · Q3 Match pairs'); await txt(pr,'Tap the matching pairs','bodyM','ts','instruction',true);
-  const g=AL('HORIZONTAL','pairs'); add(c,g); gap(g,12,V.s12); for(const col of [[['Ана','Selected'],['Әке','Default'],['Аға','Default'],['Әпке','Default']],[['Older sister','Default'],['Mother','Selected'],['Father','Default'],['Older brother','Default']]]){ const cl=AL('VERTICAL','column'); g.appendChild(cl); cl.layoutSizingHorizontal='FILL'; gap(cl,12,V.s12); for(const [l,s] of col){ const ch=chip(l,s); add(cl,ch); ch.resize(ch.width,56); ch.setBoundVariable('height',V.ctl);} }
-  bottom(f,[['primary','Check']]); ids['M-18']=f.id; }
+  const g=AL('HORIZONTAL','pairs'); add(c,g); gap(g,12,V.s12); // a matched pair turns Correct and locks, the current tap is Selected, Check unlocks when all 4 pairs are matched
+  for(const col of [[['Ана','Correct'],['Әке','Selected'],['Аға','Default'],['Әпке','Default']],[['Older sister','Default'],['Mother','Correct'],['Father','Default'],['Older brother','Default']]]){ const cl=AL('VERTICAL','column'); g.appendChild(cl); cl.layoutSizingHorizontal='FILL'; gap(cl,12,V.s12); for(const [l,s] of col){ const a=inst(C.answer,'State='+s,{'Label':l},'answer/'+l); add(cl,a); a.primaryAxisAlignItems='CENTER'; bind(a,['paddingLeft','paddingRight'],V.s12); } }
+  bottom(f,[['primary','Check']]); f.findOne(n=>n.name==='button/primary').setProperties({State:'Disabled'}); ids['M-18']=f.id; }
 ids['M-19']=(await complete(s4,3,'M-19','My family · Lesson 4 of 8','+15','100%','2:58','10 / 10 min','Success')).id;
 // Flow 5 · Lesson 5 Numbers
 const s5=section('Flow 5 · Lesson 5 «Numbers 1–10»',4,4);
@@ -78,5 +79,5 @@ ids['M-21']=(await q(s5,1,'M-21','L5 · Q2 True or false','True or false?','Үш
   const bk=AL('HORIZONTAL','word bank'); add(c,bk); bk.layoutWrap='WRAP'; bk.itemSpacing=8; bk.counterAxisSpacing=8; bind(bk,['itemSpacing','counterAxisSpacing'],V.s8);
   for(const w of ['бар','ағам','бес','әке']){ const ch=chip(w,'Default'); bk.appendChild(ch); ch.resize(104,56); ch.setBoundVariable('height',V.ctl); }
   bottom(f,[['primary','Check']]); ids['M-22']=f.id; }
-ids['M-23']=(await complete(s5,3,'M-23','Numbers 1–10 · Lesson 5 of 8','+20','85%','4:10','14 / 10 min','Success')).id;
+ids['M-23']=(await complete(s5,3,'M-23','Numbers 1–10 · Lesson 5 of 8','+20','75%','4:10','14 / 10 min','Success')).id;
 return ids;

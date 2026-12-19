@@ -3,6 +3,14 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.4.2 — 2026-12-19
+- Lesson logic check of the main project (mobile and desktop, both themes). Match pairs (M-18): Answer tiles instead of Chip; a found pair is Correct (green) and locked, the current tap is Selected, Check stays Disabled until all pairs are found. Notes explain wrong pairs.
+- Every lesson bar showed 40 %. Now bar = answered questions / questions in the lesson (L3: 0-30-30-70-100, L4: 0-30-50-80-100, L5: 0-30-50-80, dialogue 30-30-50-80, onboarding 30-70-100). Daily goal bars match their text (7/10 → 70, 9/10 → 90 Accent, reached → 100 Success); unit bars 2/8 → 30.
+- Accuracy matches the number of questions: L3 67 % (1 mistake of 3), L5 75 %. L4 at 100 % no longer shows Review mistakes.
+- M-37 Leave lesson is opened from Q1, so it no longer says "halfway"; Questions left 3.
+- Word notebook B1/B2 bars 20 → 0, so the rehearsal follows the same rule ("Word 1 of 5" is not rated yet). Script 20 DATA comment says it.
+- Scripts 02, 03, 04b, 05, 07, 08 build the same result; SKILL.md has the lesson logic rule and the new Match pairs substitute.
+
 ## 1.4.1 — 2026-12-17
 - First run of script 21 with a real arrow: 18 arrows, routes correct, but labels stayed Inter 16, because Figma ignores the font of an empty connector label. Now the text is set first; labels are 24 on mobile and 32 on web.
 - The second and third branch of one screen now start lower, because the label of the first branch covered their line. Script 21 reports labels that cover other arrows.

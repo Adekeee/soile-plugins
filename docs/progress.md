@@ -116,3 +116,13 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - [x] Script 21: 9 + 9 arrows in Word notebook. Fixed: label font (text first, then font), starts of far branches. Script 22: 0 errors.
 - [x] Refill of web A5 in place: both arrows stayed attached, colors right.
 - **Next:** rehearse the exam with another feature in a fresh chat; check Kazakh phrases with a native speaker.
+
+### Session 10 — skill 1.4.2: lesson logic + PDF guide
+- [x] User comment on M-18 «Match pairs» (pairs unclear). M-18 light and dark: Answer tiles, found pair Correct and locked, current tap Selected, Check Disabled until all pairs; note updated. Prototype links kept.
+- [x] All lessons showed bar 40 %. Now bar = answered / questions in the lesson on M-04…06, M-10…M-23, M-39…M-42, M-55…M-58, D-03, D-04; daily goal bars match the text; unit bars 30. Accuracy L3 67 %, L5 75 %; M-19 (100 %) hides Review mistakes; M-37 copy fits Q1 (Questions left 3). Light and dark, mobile and desktop.
+- [x] Word notebook B1/B2 bars 20 → 0 (same rule).
+- [x] Scripts 02, 03, 04b, 05, 07, 08, 20 build the same; the new BARS block ran on the file with no changes; syntax of all 17 scripts OK.
+- [x] PDF guide `soile-product/Soile-guide.pdf` (15 pages): four skills, install, Word notebook example, the exam sheet.
+- Not updated: the test copy file `khfndUr7HJzqeHuNojoBl3` (old build of the scripts).
+- **Next:** rehearse the exam with another feature in a fresh chat; check Kazakh phrases with a native speaker.
+

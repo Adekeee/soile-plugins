@@ -21,6 +21,16 @@ const SOILE=(()=>{ let idx=null;
  };})();
 // ===== end prelude =====
 const page=await SOILE.page('04 · Desktop — Light'); await figma.setCurrentPageAsync(page);
+// Lesson logic (1.4.2): a lesson bar = answered questions / questions in this lesson (Q1 starts empty);
+// the daily goal bar is Success only when the goal is reached. h = lesson header, g = goal or stat card, u = any other bar.
+const BARS={'M-04':{h:[0,30]},'M-05':{h:[0,70]},'M-06':{h:[0,100]},'M-07':{g:['Accent',70],u:[0,30]},'M-35':{u:[0,30]},
+ 'M-10':{h:[0,0]},'M-11':{h:[0,30]},'M-12':{h:[0,30]},'M-13':{h:[0,70]},'M-14':{h:[0,100]},'M-39':{h:[0,100]},'M-15':{g:['Accent',90]},
+ 'M-16':{h:[0,0]},'M-17':{h:[0,30]},'M-18':{h:[0,50]},'M-40':{h:[0,80]},'M-41':{h:[0,100]},'M-19':{g:['Success',100]},
+ 'M-20':{h:[0,0]},'M-21':{h:[0,30]},'M-22':{h:[0,50]},'M-42':{h:[0,80]},'M-23':{g:['Success',100]},
+ 'M-55':{h:[0,30]},'M-56':{h:[0,30]},'M-57':{h:[0,50]},'M-58':{h:[0,80]},
+ 'D-01':{g:['Accent',70],u:[0,30]},'D-02':{g:[0,30]},'D-03':{u:[0,0]},'D-04':{u:[0,30]},'D-05':{g:['Accent',90]}};
+for(const f of page.findAll(n=>n.type==='FRAME'&&/^[MD]-\d+ · /.test(n.name))){ const w=BARS[f.name.split(' ')[0]]; if(!w) continue;
+ for(const b of f.findAll(n=>n.type==='INSTANCE'&&/progress/i.test(n.name)&&n.componentProperties&&n.componentProperties.Value)){ const k=/header/i.test(b.parent.name)?'h':/goal|Stat card/i.test(b.parent.name)?'g':'u'; const t=w[k]; if(t) b.setProperties({Tone:t[0]||b.componentProperties.Tone.value,Value:String(t[1])}); } }
 if(page.findOne(n=>n.name==='doc/label D-01')) return {skipped:true};
 const VK={page:'7f9d5f63c9405851cc3fccf547e400355e90bdf2',accent:'2101c417cc19b8ae2231868683d1efedc3f645ec',ts:'7b36624e8c1d053dafaaeac42259c267d3cfd231',card:'cb1ae822465b67f9bbc12619b03f55c916074e06',ta:'8d25dacfdabc1bae968ab72c2391147e6fc004af',s4:'067a4f07484ac0d2288d80ae81ba1e4e302d44ff',s8:'6c24a491131704bb2b82e85ab5ba1125964d2723',rmd:'cd334c278c7b389784ad7a67301a970d729fcefa'};
 const SK={bodyS:'803dd36c083a56cb64b39b263529fe34df7a6376',labelS:'1eaccd45fbb9a4fe7528646d499531d444ec368e'};
