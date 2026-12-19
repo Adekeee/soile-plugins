@@ -178,3 +178,9 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - [x] Copies on 02–05: sections 297:8127, 297:9078, 297:10029, 297:11206; 54 links each, Home rows → A1/D1, Continue → Home, See Plus → Plans.
 - Note: moving frames wiped part of the nested links on the feature page again, and cloning lost nested links in the copies. Links were set directly by the LINKS list (feature page 52 per theme, copies 54). After any move or recopy, recount and relink.
 - Not updated: brief, FigJam flowchart, 01 block diagram, audit 22 (state screens are not in them).
+
+## Session 12g (2026-12-19) — Speaking task starts with a topic choice
+- [x] New first screen A0 «Choose a topic» (mobile 299:2712 / 299:2760, web 299:2781 / 299:2845), grid (0,0), lane A title moved above it. My family → A1, My day → A1b, Food & café locked until Unit 3 (no link on purpose).
+- [x] Home row «Speaking task» → A0; C2 / C2b Back to tasks → A0; D2 Choose a task → A0; flow starts moved from A1 to A0. 24 arrows per platform + 2 entry arrows.
+- [x] Copies on 02–05: sections 302:702, 302:1698, 302:2489, 302:3567; 19 screens, 57 links each; feature page 55 per theme.
+- Not updated: brief, HANDOFF.md, defence PDF, FigJam flowchart, 01 block diagram, audit 22 (no A0 and no state screens there).
