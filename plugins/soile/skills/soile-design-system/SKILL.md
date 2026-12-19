@@ -1,6 +1,6 @@
 ---
 name: soile-design-system
-description: "v1.6.0 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, правила консистентности, UX-документация, скрипты сборки всего проекта. Flow to design: собирает экраны новой фичи для мобайла и веба по брифу и блок-схеме FigJam (две секции, две темы, стрелки, prototype links). Use when building, editing or reviewing any Soile screen, form, lesson, paywall, profile or mobile/desktop layout in Figma (Soile_Adilet_Maxim, Mobile-Soile, any file with the Soile library); when choosing a Soile component, color, size, icon or token; for flow to design, mobile and web screens from a brief and a flowchart. Триггеры: собери экран Soile, мобильный макет, регистрация, урок, экран тарифа, проверь макет по дизайн-системе, сделай флоу, прототип, повтори проект с нуля, flow to design, мобайл и веб, собери экраны по брифу и схеме."
+description: "v1.7.0 — Сборка макетов в Figma на дизайн-системе Soile (приложение для изучения казахского языка): каталог компонентов с ключами, токены Dark/Light и Mobile/Desktop, правила консистентности, UX-документация, скрипты сборки всего проекта. Flow to design: собирает экраны новой фичи для мобайла и веба по брифу и блок-схеме FigJam (две секции, две темы, стрелки, prototype links). Use when building, editing or reviewing any Soile screen, form, lesson, paywall, profile or mobile/desktop layout in Figma (Soile_Adilet_Maxim, Mobile-Soile, any file with the Soile library); when choosing a Soile component, color, size, icon or token; for flow to design, mobile and web screens from a brief and a flowchart. Триггеры: собери экран Soile, мобильный макет, регистрация, урок, экран тарифа, проверь макет по дизайн-системе, сделай флоу, прототип, повтори проект с нуля, flow to design, мобайл и веб, собери экраны по брифу и схеме."
 ---
 
 # Дизайн-система Soile — как собирать макеты
@@ -23,7 +23,7 @@ Soile — приложение для изучения казахского: к�
 | references/ux-project-scripts.md | порядок запуска scripts/01…12 и режим REBUILD, что возвращает каждый, новый аккаунт и ключи, как сделать свой флоу | «весь проект с нуля», «повтори в новом файле», новый флоу в том же оформлении |
 | scripts/*.js | готовый код для `use_figma`: страницы и Doc kit, 60 мобильных (8 флоу, включая фичу «Сөйлесу») + 7 десктопных экранов, документация и links, Dark-клоны, блок-схема, Read me, аудит, export-keys | передавай текст файла в `use_figma` целиком, по порядку |
 | references/arrows.md | стрелки секций фичи: образец из FigJam, правила, таблица направлений | **Flow to design**, шаг со стрелками |
-| scripts/20…23 | сборка секций фичи, стрелки, аудит «бриф = схема = Figma», prototype links для Present | **Flow to design** |
+| scripts/20…24 | сборка секций фичи, стрелки и входы извне, аудит «бриф = схема = Figma», prototype links для Present, перенос фичи на страницы проекта 02–05 | **Flow to design** |
 | references/changelog.md | история версий | дописываешь версию |
 
 ## Железные правила
@@ -142,9 +142,10 @@ Desktop: фрейм 1440, Top nav (desktop), контейнер 1040 по цен
 1. Сверь бриф и схему: одинаковые коды и названия. Расхождение — сначала исправь их.
 2. Возьми `scripts/20-flow-to-design.js`, замени только блок DATA (дорожки, экраны, тексты) и передай целиком в `use_figma`. Один вызов собирает обе платформы и обе темы на странице `Feature · <Feature>`.
 3. Если `overflow` не пуст, сократи контент и пересобери экран через `F.rebuild`.
-4. Стрелки: образец на странице `_service` (references/arrows.md), затем `scripts/21-flow-arrows.js`. `problems` должен быть пуст.
+4. Стрелки: образец на странице `_service` (references/arrows.md), затем `scripts/21-flow-arrows.js`. `problems` должен быть пуст. Экран, который открывается извне через ромб (Home → «Any attempts?» → D1 / D2), получает вход: `ENTRIES` в 21 рисует заголовок «From Home · …» в пустой клетке и стрелки к экранам. Иначе экран выглядит висящим на холсте.
 5. `scripts/22-flow-audit.js`: `errors` должен быть пуст. Потом снимок каждой секции.
 6. Prototype links: `scripts/23-flow-links.js`. Каждая кнопка, строка со стрелкой и back ведут на экран той же платформы и темы, овалы схемы тоже (Try again → A1). Кнопки наружу (Home, Plans, настройки) — список `OUT`. Flow starting points — основной вход и каждое состояние ошибки. `unlinked` и `missing` должны быть пусты. Причина: без ссылок в Present ничего не нажимается.
+7. Показать фичу в основном проекте: `scripts/24-flow-to-project.js` копирует экраны каждой темы на страницы 02–05 отдельной секцией «Flow N · <Feature>» под последним флоу, перепривязывает стрелки и ссылки и добавляет flow starting points. Источник остаётся на странице `Feature · <Feature>`: меняй там, потом запускай 23 и 24 снова. Проверка — `bad` 0 в отдельном вызове. Блок-схему фичи добавь на `01 · User flow` отдельной рамкой под основной, теми же элементами (screen, decision, terminal, стрелки-векторы).
 
 ### Правила раскладки
 1. Одна фича — две секции: `<Feature> — mobile` и `<Feature> — web`. Одни коды, дорожки и стрелки.

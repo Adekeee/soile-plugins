@@ -153,3 +153,10 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - [x] Arrows 14 + 14 (problems 0), new script 23 prototype links: 32 per platform and theme, unlinked 0, missing 0, 18 flow starting points. Audit 22: errors 0.
 - [x] Skill 1.6.0: script 23; idea-to-flow 1.2.0 — rule 6 without the 8-screen cap.
 - Not linked on purpose (leave the feature): Another task, Open settings, See Plus, Continue on C1.
+
+## Session 12c (2026-12-19) — Speaking task in the main project
+- [x] D2 had no arrow on the canvas: entry «From Home · My progress / Any attempts?» (col 3, row 8) with arrows to D1 and D2 in both sections (21 ENTRIES).
+- [x] Copies on the project pages by script 24: 02 Flow 9 light 284:5981, 03 Flow 9 dark 284:6691, 04 Flow D3 light 284:7401, 05 Flow D3 dark 284:8267. 32 links each, 0 leave the section; flow starts «Flow 9 · Speaking task» and «… · My progress». Source stays on «Feature · Speaking task»: after any change run 23, then 24.
+- [x] Block diagram on 01 · User flow: frame 283:449 «Speaking task — user flow (block diagram)» under the main diagram, same elements, 34 arrows, lanes A–D.
+- [x] Defence notes: soile-product/features/speaking-task/speaking-task-defence.pdf.
+- [x] Skill 1.7.0.

@@ -3,6 +3,11 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.7.0 — 2026-12-19
+- D2 «No attempts yet» looked unconnected on the canvas: it opens from Home through the diamond «Any attempts?», which the sections did not show. `21-flow-arrows.js`: optional `ENTRIES` — a heading «From Home · My progress / Any attempts?» in an empty cell and arrows «attempts found» → D1, «no attempts yet» → D2. Old entries are removed arrows first. `22-flow-audit.js` skips entry arrows.
+- New `scripts/24-flow-to-project.js`: copies a feature onto the project pages 02–05 (one theme per page) as «Flow 9 · …» / «Flow D3 · …», relinks arrows and prototype links to the copies, restores frame timeouts, replaces the flow starts that clones bring along. Found: links in nested instances need a second pass, a clone drops the reaction of the frame itself, reactions read in the same call can be stale.
+- Speaking task shown in the main project: Flow 9 on 02 / 03, Flow D3 on 04 / 05 (32 links each), and its block diagram on 01 · User flow under the main one (34 arrows, lanes A–D, legend).
+
 ## 1.6.0 — 2026-12-19
 - New `scripts/23-flow-links.js`: prototype links for a Flow to design feature. Buttons, rows with a chevron and back arrows link to the screen of the same platform and theme (ovals of the flowchart too), loading screens move on by timeout, controls that leave the feature are listed in `OUT`, flow starting points for the main entry and each error state. Returns `unlinked` and `missing`, both must be empty. Reason: after 20–22 nothing was clickable in Present.
 - Speaking task (feature №6) rebuilt with 13 screens instead of 8 and separated from Сөйлесу (flow 8): exam-style monologue, own screens for microphone permission, no sends left, too short or quiet, feedback failed, full transcript. Hints on A1 are one small card «Hints, if you get stuck · Not required». Arrows 14+14, links 32 per platform and theme, audit 0 errors.
