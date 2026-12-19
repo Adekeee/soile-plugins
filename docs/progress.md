@@ -135,3 +135,13 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - Left on purpose: word rows 2–6 in My words (only one sample word screen), locked units / lessons, Apple Pay method, plan cards (selection only).
 - **Next:** rehearse the exam with another feature in a fresh chat; check Kazakh phrases with a native speaker.
 
+
+## Session 12 (2026-12-19) — feature №6 «Speaking practice with AI feedback» (exam sheet CSE5134), all four skills
+- [x] product-brainstorming: 4 directions; author chose №3 «Answer + correction plan» + analysis stages from №4.
+- [x] grilling, 3 rounds (Q1–Q16). Author's own answers: 5 sends per task per day (not 3), 0–3 mistakes (not always 3), progress opens from Home.
+- [x] idea-to-flow: brief `soile-product/features/speaking-practice/brief.md` (version 3), FigJam «Soile — Speaking practice flow» `6QVTLvnyOLYl9Y5RFtSkug`: 8 screens, 4 diamonds, 8 arrows between screens, 8 ovals, errors 0. Codes A1 Speaking task · A2 Can't hear you · B1 Recording · B2 Check recording · C1 Analyzing · C2 Feedback · D1 Progress · D2 No attempts yet.
+- [x] soile-design-system, flow to design, in Soile_Adilet_Maxim: page «Feature · Speaking practice» 261:59, mobile section 261:60, web section 261:671, 8 screens × 2 themes each. Arrows 8 + 8 (problems 0), audit 22: errors 0 (info: C1 and D1 have no Primary on purpose).
+- Layout lessons: script 21 links only neighbouring columns, so far returns became ovals and «Can't hear you» moved from B3 to A2 (lane A, next to the microphone check). Check the column distance of every edge before drawing the flowchart.
+- Manual after the script: mobile C2 light/dark (261:447, 261:497) — card padding space/16, content gap space/12 (otherwise 542/518 overflow). A rebuild of C2 loses this: re-apply.
+- Not checked: Kazakh phrases by a native speaker.
+- [x] Skill 1.5.0: idea-to-flow 1.1.0 — rule 10 «Сетка макета» (check column distance before drawing). Page «Feature · Speaking practice» moved above «——— Archive».

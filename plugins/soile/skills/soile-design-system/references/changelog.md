@@ -3,6 +3,10 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.5.0 — 2026-12-19
+- First real run of the four skills on a new feature from the exam sheet: №6 Speaking practice with AI feedback (8 screens, mobile and web, both themes). Audit 22: 0 errors.
+- Found: `21-flow-arrows.js` draws only between screens in the same or the next column, but idea-to-flow did not know it, so the flowchart was drawn twice. idea-to-flow 1.1.0: iron rule 10 and the section «Сетка макета» in flow-rules.md (place the codes on the layout grid before drawing; a transition further than one column ends with an oval or the screen moves to the source lane; no two opposite vertical arrows between one pair; no two arrows through one corridor). Order step 3 checks it before «ок».
+
 ## 1.4.3 — 2026-12-19
 - Full flow audit of the main project (all 4 screen pages). Found: tabs in Tab bar went only to Home (M-08, M-24, M-27); × did nothing on 17 lesson and dialogue screens; no back on onboarding steps; Google / Apple sign-in, the email link row, the Home unit card, Daily goal in Settings and two free situations led nowhere; on desktop Top nav had no Lessons link, × and lesson rows did nothing, and «Try Plus free» was a dead end.
 - Fixed: every tab and Top nav link works; × in a lesson → M-37, Keep learning = Back (returns to the same question); × in a dialogue → M-54; M-51 Daily goal returns with Back to Profile or Settings; free situations after today's dialogue → M-60 (1 free dialogue a day).
