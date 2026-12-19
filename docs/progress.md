@@ -145,3 +145,11 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - Manual after the script: mobile C2 light/dark (261:447, 261:497) — card padding space/16, content gap space/12 (otherwise 542/518 overflow). A rebuild of C2 loses this: re-apply.
 - Not checked: Kazakh phrases by a native speaker.
 - [x] Skill 1.5.0: idea-to-flow 1.1.0 — rule 10 «Сетка макета» (check column distance before drawing). Page «Feature · Speaking practice» moved above «——— Archive».
+
+## Session 12b (2026-12-19) — Speaking task: 13 screens, separated from Сөйлесу, prototype links
+- [x] Excel check: 4 flows, 6 diamonds, empty/loading/error ✅. Risk: overlap with Сөйлесу (flow 8, M-53…M-60) — author chose to separate: exam-style monologue on a topic, no dialogue partner. Tell the teacher.
+- [x] Brief renamed to `soile-product/features/speaking-task/brief.md` (version 5), 13 screens: A1 Speaking task · A2 Allow microphone · A3 Microphone blocked · B1 Recording · B2 Check recording · B3 No sends left · B4 Too short or quiet · C1 Analyzing · C2 Feedback · C3 Full transcript · C4 Feedback failed · D1 Progress · D2 No attempts yet. 14 transitions. FigJam redrawn (page «Speaking task — flow»), check-flowchart errors 0. The FigJam file name still says «Speaking practice flow».
+- [x] Figma page renamed «Feature · Speaking task» (261:59); sections mobile 273:1808, web 273:2656 rebuilt by script 20. A1 hints: one small card «Hints, if you get stuck … Not required». Mobile C2 (273:2300, 273:2348) manual tweak re-applied (498/518).
+- [x] Arrows 14 + 14 (problems 0), new script 23 prototype links: 32 per platform and theme, unlinked 0, missing 0, 18 flow starting points. Audit 22: errors 0.
+- [x] Skill 1.6.0: script 23; idea-to-flow 1.2.0 — rule 6 without the 8-screen cap.
+- Not linked on purpose (leave the feature): Another task, Open settings, See Plus, Continue on C1.

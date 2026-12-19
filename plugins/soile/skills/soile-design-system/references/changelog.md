@@ -3,6 +3,11 @@
 Rule: every change → bump `version` in `plugins/soile/.claude-plugin/plugin.json` AND the `vX.Y.Z` at the start of the SKILL.md description, add an entry here, commit, push. Without a new version installed copies won't update.
 1.0.0 → 1.0.1 small fix · 1.1.0 new section/component · 2.0.0 rules changed fundamentally.
 
+## 1.6.0 — 2026-12-19
+- New `scripts/23-flow-links.js`: prototype links for a Flow to design feature. Buttons, rows with a chevron and back arrows link to the screen of the same platform and theme (ovals of the flowchart too), loading screens move on by timeout, controls that leave the feature are listed in `OUT`, flow starting points for the main entry and each error state. Returns `unlinked` and `missing`, both must be empty. Reason: after 20–22 nothing was clickable in Present.
+- Speaking task (feature №6) rebuilt with 13 screens instead of 8 and separated from Сөйлесу (flow 8): exam-style monologue, own screens for microphone permission, no sends left, too short or quiet, feedback failed, full transcript. Hints on A1 are one small card «Hints, if you get stuck · Not required». Arrows 14+14, links 32 per platform and theme, audit 0 errors.
+- idea-to-flow 1.2.0: rule 6 no longer caps a feature at 8 screens; more screens are fine when each adds its own check or state, the author confirms the number.
+
 ## 1.5.0 — 2026-12-19
 - First real run of the four skills on a new feature from the exam sheet: №6 Speaking practice with AI feedback (8 screens, mobile and web, both themes). Audit 22: 0 errors.
 - Found: `21-flow-arrows.js` draws only between screens in the same or the next column, but idea-to-flow did not know it, so the flowchart was drawn twice. idea-to-flow 1.1.0: iron rule 10 and the section «Сетка макета» in flow-rules.md (place the codes on the layout grid before drawing; a transition further than one column ends with an oval or the screen moves to the source lane; no two opposite vertical arrows between one pair; no two arrows through one corridor). Order step 3 checks it before «ок».
