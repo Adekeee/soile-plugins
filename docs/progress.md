@@ -171,3 +171,10 @@ Prototype `khfndUr7HJzqeHuNojoBl3`:
 - [x] C1 rebuilt without the player (alert «Your recording is saved»). New state screens, lane «S · States for the prototype»: A1b another task, B1a recording just started (0:00 → B1 after 3 s), B2b playing (Play ↔ playing), C1a analysis just started (→ C1 after 2 s → C2), C2b corrected version playing. Mobile C2b tweak applied (498/518).
 - [x] Links 52 per platform × theme on the feature page; recopied to 02–05 (sections 294:3598, 294:4757, 294:5911, 294:7330, 18 frames, 54 links incl. Continue → Home and See Plus → Plans), Home rows relinked.
 - Brief, flowchart and audit not updated for the state screens (user asked for screens only).
+
+## Session 12f (2026-12-19) — state screens placed in their lanes
+- [x] Feature page grid: A1(1,0) A2(2,0) A1b(0,1) A3(3,1) · B1a(2,2) B1(2,3) B2(3,3) B2b(4,4) B3(4,5) B4(4,6) · C1a(3,7) C1(3,8) C2(4,8) C3(5,8) C4(4,9) C2b(5,9) · D1(5,10) D2(6,11). Lane «S» removed.
+- [x] 22 arrows per platform (states included) + Home entry; paired arrows (A1↔A1b, B2↔B2b, C2↔C2b) offset by hand positions.
+- [x] Copies on 02–05: sections 297:8127, 297:9078, 297:10029, 297:11206; 54 links each, Home rows → A1/D1, Continue → Home, See Plus → Plans.
+- Note: moving frames wiped part of the nested links on the feature page again, and cloning lost nested links in the copies. Links were set directly by the LINKS list (feature page 52 per theme, copies 54). After any move or recopy, recount and relink.
+- Not updated: brief, FigJam flowchart, 01 block diagram, audit 22 (state screens are not in them).
